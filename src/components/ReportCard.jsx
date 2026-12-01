@@ -36,15 +36,15 @@ export default function ReportCard({ report, currentUserId, onUpvote, upvotingId
         <div className="flex flex-wrap items-start justify-between gap-2">
           <div>
             <div className="flex items-center gap-2 flex-wrap">
-              <h3 className="text-base sm:text-lg font-bold text-white">
+              <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
                 {report.companyName}
               </h3>
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800 border-emerald-200 dark:bg-emerald-500/15 dark:text-emerald-300 border dark:border-emerald-500/30">
                 <CheckCircle2 className="w-3 h-3" />
                 Verified Report
               </span>
             </div>
-            <div className="flex items-center gap-1.5 text-xs text-slate-400 mt-1">
+            <div className="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400 mt-1">
               <Calendar className="w-3.5 h-3.5" />
               <span>Reported on {formattedDate}</span>
             </div>
@@ -64,21 +64,21 @@ export default function ReportCard({ report, currentUserId, onUpvote, upvotingId
         )}
 
         {/* Description */}
-        <p className="text-sm text-slate-300 leading-relaxed">{report.description}</p>
+        <p className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">{report.description}</p>
 
         {/* Contact & URL */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs bg-slate-950/60 border border-slate-800 rounded-xl p-3">
-          <div className="flex items-start gap-2 text-slate-300 break-all">
-            <Mail className="w-4 h-4 text-slate-500 shrink-0 mt-0.5" />
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 rounded-xl p-3">
+          <div className="flex items-start gap-2 text-slate-700 dark:text-slate-300 break-all">
+            <Mail className="w-4 h-4 text-slate-400 dark:text-slate-500 shrink-0 mt-0.5" />
             <span>
-              <strong className="text-slate-100">Contact:</strong> {report.contactInfo || 'N/A'}
+              <strong className="text-slate-900 dark:text-slate-100">Contact:</strong> {report.contactInfo || 'N/A'}
             </span>
           </div>
           {report.websiteUrl && (
-            <div className="flex items-start gap-2 text-slate-300 break-all">
-              <Globe className="w-4 h-4 text-slate-500 shrink-0 mt-0.5" />
+            <div className="flex items-start gap-2 text-slate-700 dark:text-slate-300 break-all">
+              <Globe className="w-4 h-4 text-slate-400 dark:text-slate-500 shrink-0 mt-0.5" />
               <span>
-                <strong className="text-slate-100">Link:</strong> {report.websiteUrl}
+                <strong className="text-slate-900 dark:text-slate-100">Link:</strong> {report.websiteUrl}
               </span>
             </div>
           )}

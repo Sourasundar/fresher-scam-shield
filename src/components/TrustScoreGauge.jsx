@@ -31,24 +31,24 @@ export default function TrustScoreGauge({ score = 0, riskLevel = 'HIGH', riskBad
     riskLevel === 'LOW'
       ? {
           stroke: '#10b981',
-          track: '#064e3b',
-          panelBg: 'bg-emerald-950/40 border-emerald-500/30',
-          textColor: 'text-emerald-400',
+          track: '#d1fae5',
+          panelBg: 'bg-emerald-50 border-emerald-200 dark:bg-emerald-950/40 dark:border-emerald-500/30',
+          textColor: 'text-emerald-700 dark:text-emerald-400',
           Icon: ShieldCheck,
         }
       : riskLevel === 'MEDIUM'
       ? {
           stroke: '#f59e0b',
-          track: '#78350f',
-          panelBg: 'bg-amber-950/40 border-amber-500/30',
-          textColor: 'text-amber-400',
+          track: '#fef3c7',
+          panelBg: 'bg-amber-50 border-amber-200 dark:bg-amber-950/40 dark:border-amber-500/30',
+          textColor: 'text-amber-700 dark:text-amber-400',
           Icon: AlertTriangle,
         }
       : {
           stroke: '#f43f5e',
-          track: '#881337',
-          panelBg: 'bg-rose-950/40 border-rose-500/30',
-          textColor: 'text-rose-400',
+          track: '#ffe4e6',
+          panelBg: 'bg-rose-50 border-rose-200 dark:bg-rose-950/40 dark:border-rose-500/30',
+          textColor: 'text-rose-700 dark:text-rose-400',
           Icon: ShieldAlert,
         };
 
@@ -95,16 +95,16 @@ export default function TrustScoreGauge({ score = 0, riskLevel = 'HIGH', riskBad
 
         {/* Verdict Details */}
         <div className="flex-1 text-center sm:text-left space-y-2.5">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs sm:text-sm font-bold border border-slate-700/80 bg-slate-900/90">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs sm:text-sm font-bold border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-900/90">
             <StatusIcon className={`w-4 h-4 ${theme.textColor}`} />
             <span className={theme.textColor}>{badgeText}</span>
           </div>
 
-          <h3 className="text-lg font-bold text-white">
+          <h3 className="text-lg font-bold text-slate-900 dark:text-white">
             {language === 'bn' ? 'স্ক্যাম রিস্ক বিশ্লেষণ ফলাফল' : 'Scam Risk Analysis Verdict'}
           </h3>
 
-          <p className="text-sm text-slate-300 leading-relaxed">{summaryText}</p>
+          <p className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">{summaryText}</p>
         </div>
       </div>
     </div>

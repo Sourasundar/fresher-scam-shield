@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { Toaster } from 'react-hot-toast';
 import { AuthProvider } from './context/AuthContext';
 import { PreferencesProvider } from './context/PreferencesContext';
@@ -8,6 +8,21 @@ import HomeScanner from './pages/HomeScanner';
 import ScamDirectory from './pages/ScamDirectory';
 import SubmitReport from './pages/SubmitReport';
 import AdminDashboard from './pages/AdminDashboard';
+
+function AnimatedRoutes() {
+  const location = useLocation();
+  return (
+    <div key={location.pathname} className="animate-page-slide">
+      <Routes location={location}>
+        <Route path="/" element={<HomeScanner />} />
+        <Route path="/directory" element={<ScamDirectory />} />
+        <Route path="/report" element={<SubmitReport />} />
+        <Route path="/admin" element={<AdminDashboard />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </div>
+  );
+}
 
 export default function App() {
   return (
@@ -29,13 +44,7 @@ export default function App() {
           <div className="h-dvh flex flex-col overflow-hidden bg-slate-50 text-slate-900 dark:bg-[#0B1120] dark:text-slate-100 transition-colors duration-300">
             <Navbar />
             <main className="flex-1 overflow-y-auto overscroll-contain">
-              <Routes>
-                <Route path="/" element={<HomeScanner />} />
-                <Route path="/directory" element={<ScamDirectory />} />
-                <Route path="/report" element={<SubmitReport />} />
-                <Route path="/admin" element={<AdminDashboard />} />
-                <Route path="*" element={<Navigate to="/" replace />} />
-              </Routes>
+              <AnimatedRoutes />
             </main>
             <DisclaimerBanner variant="footer" />
           </div>

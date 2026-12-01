@@ -211,8 +211,8 @@ export default function HomeScanner() {
           <span>100% Free Student Protection Radar • India</span>
         </div>
 
-        <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight text-white">
-          <span className="bg-gradient-to-r from-blue-400 via-cyan-300 to-emerald-300 bg-clip-text text-transparent">
+        <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight text-slate-900 dark:text-white">
+          <span className="bg-gradient-to-r from-indigo-600 via-blue-600 to-emerald-600 dark:from-blue-400 dark:via-cyan-300 dark:to-emerald-300 bg-clip-text text-transparent">
             {language === 'bn' ? 'ভুয়ো ইন্টার্নশিপ,' : 'Detect Fake Internships,'}
           </span>{' '}
           {language === 'bn'
@@ -220,7 +220,7 @@ export default function HomeScanner() {
             : 'Job Offers & Telegram Task Scams Instantly'}
         </h1>
 
-        <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
+        <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
           {language === 'bn'
             ? 'WhatsApp, LinkedIn বা ইমেইলে পাওয়া যেকোনো অফার লেটার বা লিংক নিচে পেস্ট করুন। সাথে সাথে Trust Score (০–১০০), Red Flags এবং কমিউনিটি স্ক্যাম রিপোর্ট দেখুন।'
             : 'Paste any suspicious WhatsApp message, offer letter, HR email, or URL below to get an instant AI-powered Trust Score, highlighted red flags, and verified community reports.'}
@@ -509,38 +509,38 @@ export default function HomeScanner() {
         </div>
 
         {/* Right Sidebar: Dynamic Immediate Live Stats */}
-        <aside className="lg:col-span-4 rounded-2xl bg-slate-900/90 backdrop-blur-md border border-slate-800/90 shadow-2xl shadow-black/40 hover:-translate-y-0.5 transition-all duration-300 p-5 space-y-4">
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-rose-500/15 border border-rose-500/30 text-rose-300 text-xs font-semibold">
-            <span className="w-2 h-2 rounded-full bg-rose-400 animate-pulse" />
+        <aside className="lg:col-span-4 rounded-2xl bg-white dark:bg-slate-900/90 backdrop-blur-md border border-slate-200 dark:border-slate-800/90 shadow-xl dark:shadow-2xl dark:shadow-black/40 hover:-translate-y-1 hover:shadow-indigo-500/15 hover:border-indigo-500/50 transition-all duration-300 p-5 space-y-4">
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-rose-500/15 border border-rose-500/30 text-rose-700 dark:text-rose-300 text-xs font-semibold">
+            <span className="w-2 h-2 rounded-full bg-rose-500 dark:bg-rose-400 animate-pulse" />
             <span>Live Scam Radar</span>
           </div>
 
-          <h3 className="text-lg font-bold text-white">Immediate Live Stats</h3>
+          <h3 className="text-lg font-bold text-slate-900 dark:text-white">Immediate Live Stats</h3>
 
           <div className="grid grid-cols-2 gap-3">
-            <div className="rounded-xl bg-slate-950/70 border border-slate-800 p-3.5">
-              <div className="text-xl font-extrabold text-white">
+            <div className="rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 p-3.5">
+              <div className="text-xl font-extrabold text-slate-900 dark:text-white">
                 {radarLoading ? '...' : liveStats.totalScans}
               </div>
-              <div className="text-xs text-slate-400 mt-0.5">Total Scans</div>
+              <div className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Total Scans</div>
             </div>
-            <div className="rounded-xl bg-slate-950/70 border border-slate-800 p-3.5">
-              <div className="text-xl font-extrabold text-rose-400">
+            <div className="rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 p-3.5">
+              <div className="text-xl font-extrabold text-rose-600 dark:text-rose-400">
                 {radarLoading ? '...' : liveStats.highRiskScans}
               </div>
-              <div className="text-xs text-slate-400 mt-0.5">High Risk Flagged</div>
+              <div className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">High Risk Flagged</div>
             </div>
-            <div className="rounded-xl bg-slate-950/70 border border-slate-800 p-3.5">
-              <div className="text-xl font-extrabold text-emerald-400">
+            <div className="rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 p-3.5">
+              <div className="text-xl font-extrabold text-emerald-600 dark:text-emerald-400">
                 {radarLoading ? '...' : liveStats.verifiedReports}
               </div>
-              <div className="text-xs text-slate-400 mt-0.5">Verified Scams</div>
+              <div className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Verified Scams</div>
             </div>
-            <div className="rounded-xl bg-slate-950/70 border border-slate-800 p-3.5">
-              <div className="text-xl font-extrabold text-amber-400">
+            <div className="rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 p-3.5">
+              <div className="text-xl font-extrabold text-amber-600 dark:text-amber-400">
                 {radarLoading ? '...' : liveStats.totalConfirmations}
               </div>
-              <div className="text-xs text-slate-400 mt-0.5">Student Upvotes</div>
+              <div className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Student Upvotes</div>
             </div>
           </div>
 
