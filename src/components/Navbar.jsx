@@ -57,9 +57,9 @@ export default function Navbar() {
               <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400 to-indigo-500 flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
                 <ShieldCheck className="w-5 h-5 text-white" />
               </div>
-              <div className="leading-tight">
+              <div className="leading-tight min-w-0">
                 <div className="flex items-center gap-1.5">
-                  <span className="font-bold text-base sm:text-lg tracking-tight text-white">
+                  <span className="font-bold text-sm sm:text-lg tracking-tight text-white truncate">
                     Fresher Scam Shield
                   </span>
                   <span className="hidden sm:inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">

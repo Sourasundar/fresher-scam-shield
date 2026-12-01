@@ -110,7 +110,7 @@ export default function ReportCard({ report, currentUserId, onUpvote, upvotingId
           type="button"
           disabled={hasUpvoted || isUpvoting}
           onClick={() => onUpvote(report.id)}
-          className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all min-h-[40px] ${
+          className={`w-full sm:w-auto inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all min-h-[44px] ${
             hasUpvoted
               ? 'bg-indigo-100 text-indigo-800 border border-indigo-200 cursor-default'
               : 'bg-slate-900 hover:bg-indigo-700 text-white shadow-sm active:scale-[0.98]'

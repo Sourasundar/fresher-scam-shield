@@ -239,30 +239,30 @@ export default function HomeScanner() {
         </div>
 
         {/* Input Tabs */}
-        <div className="flex flex-wrap gap-2">
+        <div className="grid grid-cols-1 sm:flex sm:flex-wrap gap-2">
           <button
             type="button"
             onClick={() => setActiveTab('message')}
-            className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold border transition-all min-h-[44px] ${
+            className={`w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold border transition-all min-h-[44px] ${
               activeTab === 'message'
                 ? 'bg-indigo-50 border-indigo-300 text-indigo-800 shadow-sm'
                 : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50'
             }`}
           >
-            <FileText className="w-4 h-4" />
+            <FileText className="w-4 h-4 shrink-0" />
             <span>মেসেজ / অফার লেটার পেস্ট করুন</span>
           </button>
 
           <button
             type="button"
             onClick={() => setActiveTab('url')}
-            className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold border transition-all min-h-[44px] ${
+            className={`w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold border transition-all min-h-[44px] ${
               activeTab === 'url'
                 ? 'bg-indigo-50 border-indigo-300 text-indigo-800 shadow-sm'
                 : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50'
             }`}
           >
-            <Link2 className="w-4 h-4" />
+            <Link2 className="w-4 h-4 shrink-0" />
             <span>URL / ইমেইল চেক করুন</span>
           </button>
         </div>
@@ -395,12 +395,12 @@ export default function HomeScanner() {
 
             {/* Domain / URL Inspection Card (for URL tab) */}
             {scanResult.domainInspection && (
-              <div className="rounded-2xl border border-slate-200 bg-slate-50 p-5 space-y-3">
-                <h4 className="font-bold text-slate-900 text-sm sm:text-base flex items-center gap-2">
-                  <Link2 className="w-4 h-4 text-indigo-600" />
+              <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4 sm:p-5 space-y-3">
+                <h4 className="font-bold text-slate-900 text-sm sm:text-base flex flex-wrap items-center gap-2">
+                  <Link2 className="w-4 h-4 text-indigo-600 shrink-0" />
                   <span>
                     {language === 'bn' ? 'ডোমেইন ও লিংক নিরাপত্তা যাচাই' : 'Domain & Link Inspection'}
-                    : <code className="text-indigo-700">{scanResult.domainInspection.target}</code>
+                    : <code className="text-indigo-700 break-all">{scanResult.domainInspection.target}</code>
                   </span>
                 </h4>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -442,7 +442,7 @@ export default function HomeScanner() {
                     ? 'মেসেজে ঝুঁকিপূর্ণ শব্দ হাইলাইট করা হয়েছে:'
                     : 'Highlighted Risky Phrases in Your Text:'}
                 </h4>
-                <div className="rounded-xl bg-white border border-slate-200 p-4 text-sm text-slate-800 whitespace-pre-wrap leading-relaxed break-words">
+                <div className="rounded-xl bg-white border border-slate-200 p-4 text-sm text-slate-800 whitespace-pre-wrap leading-relaxed [overflow-wrap:anywhere]">
                   {highlightedSegments.map((seg, idx) =>
                     seg.highlighted ? (
                       <mark

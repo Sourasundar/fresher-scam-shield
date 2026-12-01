@@ -208,7 +208,7 @@ export default function AdminDashboard() {
       </div>
 
       {/* Live Stats Grid */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         <div className="rounded-2xl bg-white border border-slate-200 p-4 sm:p-5 shadow-sm">
           <div className="flex items-center justify-between text-slate-500 text-xs font-semibold">
             <span>মোট স্ক্যান (Total Scans)</span>
@@ -323,7 +323,7 @@ export default function AdminDashboard() {
 
                 <p className="text-sm text-slate-700 leading-relaxed">{report.description}</p>
 
-                <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-500">
+                <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-500 [overflow-wrap:anywhere]">
                   <span>
                     <strong>Contact:</strong> {report.contactInfo}
                   </span>
@@ -338,13 +338,13 @@ export default function AdminDashboard() {
                 </div>
               </div>
 
-              <div className="flex items-center gap-2.5 shrink-0">
+              <div className="flex flex-wrap sm:flex-nowrap items-center gap-2.5 shrink-0 w-full lg:w-auto">
                 {report.status !== 'verified' && (
                   <button
                     type="button"
                     disabled={busyId === report.id}
                     onClick={() => handleModerate(report.id, 'verified')}
-                    className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm min-h-[42px]"
+                    className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm min-h-[44px]"
                   >
                     <CheckCircle2 className="w-4 h-4" />
                     <span>Approve</span>
@@ -356,7 +356,7 @@ export default function AdminDashboard() {
                     type="button"
                     disabled={busyId === report.id}
                     onClick={() => handleModerate(report.id, 'rejected')}
-                    className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs sm:text-sm min-h-[42px]"
+                    className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs sm:text-sm min-h-[44px]"
                   >
                     <XCircle className="w-4 h-4" />
                     <span>Reject</span>
