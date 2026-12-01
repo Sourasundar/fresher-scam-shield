@@ -256,7 +256,7 @@ export default function HomeScanner() {
               className={`w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold border transition-all min-h-[44px] ${
                 activeTab === 'message'
                   ? 'bg-indigo-600 border-indigo-500 text-white shadow-sm shadow-indigo-500/20'
-                  : 'bg-slate-950/60 border-slate-800 text-slate-300 hover:bg-slate-800'
+                  : 'bg-slate-100 dark:bg-slate-950/60 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800'
               }`}
             >
               <FileText className="w-4 h-4 shrink-0" />
@@ -269,7 +269,7 @@ export default function HomeScanner() {
               className={`w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold border transition-all min-h-[44px] ${
                 activeTab === 'url'
                   ? 'bg-indigo-600 border-indigo-500 text-white shadow-sm shadow-indigo-500/20'
-                  : 'bg-slate-950/60 border-slate-800 text-slate-300 hover:bg-slate-800'
+                  : 'bg-slate-100 dark:bg-slate-950/60 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800'
               }`}
             >
               <Link2 className="w-4 h-4 shrink-0" />
@@ -290,10 +290,10 @@ export default function HomeScanner() {
                   onClick={() => handleSampleClick(sample)}
                   className={`px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all active:scale-[0.98] min-h-[38px] ${
                     sample.id === 'legit-offer'
-                      ? 'bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border-emerald-500/30'
+                      ? 'bg-emerald-100 hover:bg-emerald-200 text-emerald-800 border-emerald-300 dark:bg-emerald-500/15 dark:hover:bg-emerald-500/25 dark:text-emerald-300 dark:border-emerald-500/30'
                       : sample.id === 'telegram-task'
-                      ? 'bg-purple-500/15 hover:bg-purple-500/25 text-purple-300 border-purple-500/30'
-                      : 'bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border-rose-500/30'
+                      ? 'bg-purple-100 hover:bg-purple-200 text-purple-800 border-purple-300 dark:bg-purple-500/15 dark:hover:bg-purple-500/25 dark:text-purple-300 dark:border-purple-500/30'
+                      : 'bg-rose-100 hover:bg-rose-200 text-rose-800 border-rose-300 dark:bg-rose-500/15 dark:hover:bg-rose-500/25 dark:text-rose-300 dark:border-rose-500/30'
                   }`}
                 >
                   {sample.label[language]}
@@ -314,7 +314,7 @@ export default function HomeScanner() {
                     ? 'এখানে WhatsApp মেসেজ, ইন্টার্নশিপ অফার লেটার বা চাকরির বিবরণ পেস্ট করুন...'
                     : 'Paste WhatsApp message, internship offer letter, or job details here...'
                 }
-                className="w-full rounded-2xl border border-indigo-500/40 bg-slate-950/70 focus:bg-slate-950 focus:border-indigo-400 focus:ring-2 focus:ring-indigo-500/30 p-4 text-sm text-slate-100 placeholder:text-slate-500 outline-none transition-all"
+                className="w-full rounded-2xl border border-indigo-300 dark:border-indigo-500/40 bg-slate-50 dark:bg-slate-950/70 focus:bg-white dark:focus:bg-slate-950 focus:border-indigo-500 dark:focus:border-indigo-400 focus:ring-2 focus:ring-indigo-500/30 p-4 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 outline-none transition-all"
               />
             ) : (
               <input
@@ -326,7 +326,7 @@ export default function HomeScanner() {
                     ? 'উদাহরণ: hr.company@gmail.com বা https://bit.ly/job-offer বা http://company.blogspot.com'
                     : 'e.g., hr.company@gmail.com or https://bit.ly/job-offer or http://company.blogspot.com'
                 }
-                className="w-full rounded-2xl border border-indigo-500/40 bg-slate-950/70 focus:bg-slate-950 focus:border-indigo-400 focus:ring-2 focus:ring-indigo-500/30 px-4 py-3.5 text-sm text-slate-100 placeholder:text-slate-500 outline-none transition-all"
+                className="w-full rounded-2xl border border-indigo-300 dark:border-indigo-500/40 bg-slate-50 dark:bg-slate-950/70 focus:bg-white dark:focus:bg-slate-950 focus:border-indigo-500 dark:focus:border-indigo-400 focus:ring-2 focus:ring-indigo-500/30 px-4 py-3.5 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 outline-none transition-all"
               />
             )}
 
@@ -545,10 +545,10 @@ export default function HomeScanner() {
           </div>
 
           <div className="grid grid-cols-2 gap-3 pt-1">
-            <div className="rounded-xl bg-slate-950/70 border border-slate-800 p-3 flex flex-col justify-between">
+            <div className="rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 p-3 flex flex-col justify-between">
               <div className="flex items-center justify-between mb-2">
-                <TrendingUp className="w-4 h-4 text-indigo-400" />
-                <span className="text-[10px] text-slate-400 font-semibold">Recent Scores</span>
+                <TrendingUp className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
+                <span className="text-[10px] text-slate-500 dark:text-slate-400 font-semibold">Recent Scores</span>
               </div>
               <div className="h-9 flex items-end gap-1.5">
                 {liveStats.recentScores.map((val, idx) => (
@@ -561,18 +561,18 @@ export default function HomeScanner() {
                         ? 'bg-rose-500/80'
                         : val <= 69
                         ? 'bg-amber-400/80'
-                        : 'bg-emerald-400/90'
+                        : 'bg-emerald-500/90 dark:bg-emerald-400/90'
                     }`}
                   />
                 ))}
               </div>
             </div>
-            <div className="rounded-xl bg-emerald-950/40 border border-emerald-500/30 p-3 flex flex-col justify-center">
-              <div className="flex items-center gap-1 text-emerald-300 text-xs font-bold">
+            <div className="rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-500/30 p-3 flex flex-col justify-center">
+              <div className="flex items-center gap-1 text-emerald-700 dark:text-emerald-300 text-xs font-bold">
                 <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
                 <span>Verified Radar</span>
               </div>
-              <p className="text-[11px] text-slate-300 mt-1">Real-Time Community Data</p>
+              <p className="text-[11px] text-emerald-800/80 dark:text-slate-300 mt-1">Real-Time Community Data</p>
             </div>
           </div>
         </aside>

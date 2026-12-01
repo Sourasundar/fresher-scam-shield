@@ -184,10 +184,10 @@ export default function AdminDashboard() {
             <ShieldAlert className="w-3.5 h-3.5" />
             <span>Protected Moderation Panel</span>
           </span>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-white">
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
             অ্যাডমিন মডারেশন ড্যাশবোর্ড
           </h1>
-          <p className="text-sm text-slate-400 mt-1">
+          <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
             Pending রিপোর্ট যাচাই করে Approve অথবা Reject করুন।
           </p>
         </div>
@@ -209,50 +209,50 @@ export default function AdminDashboard() {
 
       {/* Live Stats Grid */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-        <div className="rounded-2xl bg-slate-900/90 border border-slate-800 p-4 sm:p-5 shadow-lg">
-          <div className="flex items-center justify-between text-slate-400 text-xs font-semibold">
+        <div className="rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-lg">
+          <div className="flex items-center justify-between text-slate-500 dark:text-slate-400 text-xs font-semibold">
             <span>মোট স্ক্যান (Total Scans)</span>
-            <Activity className="w-4 h-4 text-indigo-400" />
+            <Activity className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
           </div>
-          <div className="text-2xl sm:text-3xl font-extrabold text-white mt-2">
+          <div className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-2">
             {scanStats.totalScans}
           </div>
-          <div className="text-xs text-slate-400 mt-1">
+          <div className="text-xs text-slate-500 dark:text-slate-400 mt-1">
             High Risk: {scanStats.highRiskScans}
           </div>
         </div>
 
-        <div className="rounded-2xl bg-amber-950/30 border border-amber-500/30 p-4 sm:p-5 shadow-lg">
-          <div className="flex items-center justify-between text-amber-300 text-xs font-semibold">
+        <div className="rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-500/30 p-4 sm:p-5 shadow-lg">
+          <div className="flex items-center justify-between text-amber-800 dark:text-amber-300 text-xs font-semibold">
             <span>পেন্ডিং রিপোর্ট (Pending)</span>
-            <Clock className="w-4 h-4 text-amber-400" />
+            <Clock className="w-4 h-4 text-amber-600 dark:text-amber-400" />
           </div>
-          <div className="text-2xl sm:text-3xl font-extrabold text-amber-300 mt-2">
+          <div className="text-2xl sm:text-3xl font-extrabold text-amber-900 dark:text-amber-300 mt-2">
             {pendingCount}
           </div>
-          <div className="text-xs text-amber-400/80 mt-1">Awaiting review</div>
+          <div className="text-xs text-amber-700 dark:text-amber-400/80 mt-1">Awaiting review</div>
         </div>
 
-        <div className="rounded-2xl bg-emerald-950/30 border border-emerald-500/30 p-4 sm:p-5 shadow-lg">
-          <div className="flex items-center justify-between text-emerald-300 text-xs font-semibold">
+        <div className="rounded-2xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-500/30 p-4 sm:p-5 shadow-lg">
+          <div className="flex items-center justify-between text-emerald-800 dark:text-emerald-300 text-xs font-semibold">
             <span>ভেরিফায়েড রিপোর্ট (Verified)</span>
-            <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+            <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
           </div>
-          <div className="text-2xl sm:text-3xl font-extrabold text-emerald-300 mt-2">
+          <div className="text-2xl sm:text-3xl font-extrabold text-emerald-900 dark:text-emerald-300 mt-2">
             {verifiedCount}
           </div>
-          <div className="text-xs text-emerald-400/80 mt-1">Live on Scam Board</div>
+          <div className="text-xs text-emerald-700 dark:text-emerald-400/80 mt-1">Live on Scam Board</div>
         </div>
 
-        <div className="rounded-2xl bg-slate-900/90 border border-slate-800 p-4 sm:p-5 shadow-lg">
-          <div className="flex items-center justify-between text-slate-400 text-xs font-semibold">
+        <div className="rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-lg">
+          <div className="flex items-center justify-between text-slate-500 dark:text-slate-400 text-xs font-semibold">
             <span>বাতিল রিপোর্ট (Rejected)</span>
-            <Database className="w-4 h-4 text-rose-400" />
+            <Database className="w-4 h-4 text-rose-600 dark:text-rose-400" />
           </div>
-          <div className="text-2xl sm:text-3xl font-extrabold text-white mt-2">
+          <div className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-2">
             {rejectedCount}
           </div>
-          <div className="text-xs text-slate-400 mt-1">Filtered out</div>
+          <div className="text-xs text-slate-500 dark:text-slate-400 mt-1">Filtered out</div>
         </div>
       </div>
 
@@ -271,7 +271,7 @@ export default function AdminDashboard() {
             className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border transition-colors min-h-[40px] ${
               statusFilter === tab.key
                 ? 'bg-indigo-600 border-indigo-500 text-white shadow-sm'
-                : 'bg-slate-900 border-slate-800 text-slate-300 hover:bg-slate-800'
+                : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
             }`}
           >
             {tab.label}
@@ -281,11 +281,11 @@ export default function AdminDashboard() {
 
       {/* Moderation Queue */}
       {loading ? (
-        <div className="rounded-2xl bg-slate-900/90 border border-slate-800 p-12 flex justify-center">
-          <Loader2 className="w-8 h-8 animate-spin text-indigo-400" />
+        <div className="rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 p-12 flex justify-center">
+          <Loader2 className="w-8 h-8 animate-spin text-indigo-600 dark:text-indigo-400" />
         </div>
       ) : filteredReports.length === 0 ? (
-        <div className="rounded-2xl bg-slate-900/90 border border-slate-800 p-10 text-center text-sm text-slate-400">
+        <div className="rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 p-10 text-center text-sm text-slate-500 dark:text-slate-400">
           এই ক্যাটাগরিতে কোনো রিপোর্ট নেই।
         </div>
       ) : (
