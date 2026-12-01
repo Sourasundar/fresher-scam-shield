@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react';
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { Toaster } from 'react-hot-toast';
 import { AuthProvider } from './context/AuthContext';
@@ -9,17 +10,47 @@ import ScamDirectory from './pages/ScamDirectory';
 import SubmitReport from './pages/SubmitReport';
 import AdminDashboard from './pages/AdminDashboard';
 
-function AnimatedRoutes() {
+function AppShell() {
   const location = useLocation();
+  const mainRef = useRef(null);
+  const [showFooter, setShowFooter] = useState(false);
+
+  const checkScrollPosition = () => {
+    const el = mainRef.current;
+    if (!el) return;
+    const isShortPage = el.scrollHeight <= el.clientHeight + 40;
+    const isNearBottom = el.scrollTop + el.clientHeight >= el.scrollHeight - 100;
+    setShowFooter(isShortPage || isNearBottom);
+  };
+
+  useEffect(() => {
+    const timer = setTimeout(checkScrollPosition, 120);
+    window.addEventListener('resize', checkScrollPosition);
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener('resize', checkScrollPosition);
+    };
+  }, [location.pathname]);
+
   return (
-    <div key={location.pathname} className="animate-page-slide">
-      <Routes location={location}>
-        <Route path="/" element={<HomeScanner />} />
-        <Route path="/directory" element={<ScamDirectory />} />
-        <Route path="/report" element={<SubmitReport />} />
-        <Route path="/admin" element={<AdminDashboard />} />
-        <Route path="*" element={<Navigate to="/" replace />} />
-      </Routes>
+    <div className="h-dvh flex flex-col overflow-hidden bg-slate-50 text-slate-900 dark:bg-[#0B1120] dark:text-slate-100 transition-colors duration-300">
+      <Navbar />
+      <main
+        ref={mainRef}
+        onScroll={checkScrollPosition}
+        className="flex-1 overflow-y-auto overflow-x-hidden overscroll-contain no-scrollbar pb-20"
+      >
+        <div key={location.pathname} className="animate-page-slide">
+          <Routes location={location}>
+            <Route path="/" element={<HomeScanner />} />
+            <Route path="/directory" element={<ScamDirectory />} />
+            <Route path="/report" element={<SubmitReport />} />
+            <Route path="/admin" element={<AdminDashboard />} />
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </div>
+      </main>
+      <DisclaimerBanner variant="footer" isVisible={showFooter} />
     </div>
   );
 }
@@ -41,13 +72,7 @@ export default function App() {
               },
             }}
           />
-          <div className="h-dvh flex flex-col overflow-hidden bg-slate-50 text-slate-900 dark:bg-[#0B1120] dark:text-slate-100 transition-colors duration-300">
-            <Navbar />
-            <main className="flex-1 overflow-y-auto overflow-x-hidden overscroll-contain no-scrollbar">
-              <AnimatedRoutes />
-            </main>
-            <DisclaimerBanner variant="footer" />
-          </div>
+          <AppShell />
         </BrowserRouter>
       </AuthProvider>
     </PreferencesProvider>

@@ -581,13 +581,13 @@ export default function HomeScanner() {
       {/* Bottom 3-Column Feature Cards */}
       <section className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
         {/* Col 1: Company & Domain Quick-Check */}
-        <div className="rounded-2xl bg-slate-900/90 backdrop-blur-md border border-slate-800/90 shadow-2xl shadow-black/40 transition-all duration-300 hover:-translate-y-1.5 hover:scale-[1.01] hover:shadow-indigo-500/15 hover:border-indigo-500/50 p-5 space-y-4 flex flex-col">
+        <div className="rounded-2xl bg-white dark:bg-slate-900/90 backdrop-blur-md border border-slate-200 dark:border-slate-800/90 shadow-xl dark:shadow-2xl dark:shadow-black/40 transition-all duration-300 hover:-translate-y-1.5 hover:scale-[1.01] hover:shadow-indigo-500/15 hover:border-indigo-500/50 p-5 space-y-4 flex flex-col">
           <div>
-            <h2 className="text-base sm:text-lg font-bold text-white flex items-center gap-2">
-              <Building2 className="w-5 h-5 text-indigo-400 shrink-0" />
+            <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+              <Building2 className="w-5 h-5 text-indigo-500 dark:text-indigo-400 shrink-0" />
               <span>Company &amp; Domain Quick-Check</span>
             </h2>
-            <p className="text-xs text-slate-400 mt-1">
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
               Verify company name, HR email, or website URL instantly.
             </p>
           </div>
@@ -598,12 +598,12 @@ export default function HomeScanner() {
               value={companyQuery}
               onChange={(e) => setCompanyQuery(e.target.value)}
               placeholder="e.g., ApexByte Solutions, hr@gmail.com"
-              className="w-full rounded-xl border border-slate-700 bg-slate-950/70 focus:bg-slate-950 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/30 px-3.5 py-2.5 text-sm text-slate-100 placeholder:text-slate-500 outline-none"
+              className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950/70 focus:bg-white dark:focus:bg-slate-950 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/30 px-3.5 py-2.5 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 outline-none"
             />
             <button
               type="submit"
               disabled={companyLoading}
-              className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-indigo-600 text-white font-semibold text-sm border border-slate-700 transition-colors min-h-[42px]"
+              className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-slate-800 hover:bg-indigo-600 text-white font-semibold text-sm border border-slate-700 transition-colors min-h-[42px]"
             >
               {companyLoading ? (
                 <Loader2 className="w-4 h-4 animate-spin" />
@@ -665,35 +665,35 @@ export default function HomeScanner() {
         </div>
 
         {/* Col 2: Official MCA Verification */}
-        <div className="rounded-2xl bg-slate-900/90 backdrop-blur-md border border-slate-800/90 shadow-2xl shadow-black/40 transition-all duration-300 hover:-translate-y-1.5 hover:scale-[1.01] hover:shadow-indigo-500/15 hover:border-indigo-500/50 p-5 space-y-4 flex flex-col justify-between">
+        <div className="rounded-2xl bg-white dark:bg-slate-900/90 backdrop-blur-md border border-slate-200 dark:border-slate-800/90 shadow-xl dark:shadow-2xl dark:shadow-black/40 transition-all duration-300 hover:-translate-y-1.5 hover:scale-[1.01] hover:shadow-indigo-500/15 hover:border-indigo-500/50 p-5 space-y-4 flex flex-col justify-between">
           <div className="space-y-3">
             <div className="flex items-center justify-between gap-2">
-              <h3 className="text-base sm:text-lg font-bold text-white">Official Govt Verification</h3>
-              <span className="px-2.5 py-0.5 rounded-full bg-indigo-500/20 border border-indigo-500/30 text-indigo-300 text-[11px] font-semibold">
+              <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white">Official Govt Verification</h3>
+              <span className="px-2.5 py-0.5 rounded-full bg-indigo-500/15 border border-indigo-500/30 text-indigo-700 dark:text-indigo-300 text-[11px] font-semibold">
                 MCA Portal Check
               </span>
             </div>
 
-            <p className="text-xs text-slate-400 leading-relaxed">
+            <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
               যেকোনো Pvt Ltd বা LLP কোম্পানি আসল কি না তা Ministry of Corporate Affairs (MCA)-এর
               অফিশিয়াল পোর্টালে CIN/LLPIN দিয়ে যাচাই করুন:
             </p>
 
-            <ol className="space-y-2 text-xs text-slate-300">
+            <ol className="space-y-2 text-xs text-slate-700 dark:text-slate-300">
               <li className="flex items-start gap-2">
-                <span className="w-5 h-5 rounded-full bg-slate-800 border border-slate-700 text-emerald-400 font-bold text-[11px] flex items-center justify-center shrink-0">
+                <span className="w-5 h-5 rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-emerald-600 dark:text-emerald-400 font-bold text-[11px] flex items-center justify-center shrink-0">
                   1
                 </span>
                 <span>Open MCA Master Data</span>
               </li>
               <li className="flex items-start gap-2">
-                <span className="w-5 h-5 rounded-full bg-slate-800 border border-slate-700 text-emerald-400 font-bold text-[11px] flex items-center justify-center shrink-0">
+                <span className="w-5 h-5 rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-emerald-600 dark:text-emerald-400 font-bold text-[11px] flex items-center justify-center shrink-0">
                   2
                 </span>
                 <span>Search CIN/LLPIN from offer letter</span>
               </li>
               <li className="flex items-start gap-2">
-                <span className="w-5 h-5 rounded-full bg-slate-800 border border-slate-700 text-emerald-400 font-bold text-[11px] flex items-center justify-center shrink-0">
+                <span className="w-5 h-5 rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-emerald-600 dark:text-emerald-400 font-bold text-[11px] flex items-center justify-center shrink-0">
                   3
                 </span>
                 <span>Check &ldquo;Active&rdquo; registration status</span>
@@ -705,7 +705,7 @@ export default function HomeScanner() {
             href="https://www.mca.gov.in/mcafoportal/viewCompanyMasterData.do"
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-emerald-600 text-white font-semibold text-xs sm:text-sm border border-slate-700 transition-colors min-h-[42px]"
+            className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-slate-800 hover:bg-emerald-600 text-white font-semibold text-xs sm:text-sm border border-slate-700 transition-colors min-h-[42px]"
           >
             <span>Open MCA Official Portal</span>
             <ExternalLink className="w-4 h-4" />
@@ -713,25 +713,25 @@ export default function HomeScanner() {
         </div>
 
         {/* Col 3: Dynamic Recent Scam Alerts */}
-        <div className="rounded-2xl bg-slate-900/90 backdrop-blur-md border border-slate-800/90 shadow-2xl shadow-black/40 hover:-translate-y-0.5 transition-all duration-300 p-5 space-y-4 flex flex-col justify-between">
+        <div className="rounded-2xl bg-white dark:bg-slate-900/90 backdrop-blur-md border border-slate-200 dark:border-slate-800/90 shadow-xl dark:shadow-2xl dark:shadow-black/40 hover:-translate-y-1.5 hover:scale-[1.01] hover:shadow-indigo-500/15 hover:border-indigo-500/50 transition-all duration-300 p-5 space-y-4 flex flex-col justify-between">
           <div className="space-y-3">
-            <h3 className="text-base sm:text-lg font-bold text-white">Recent Scam Alerts</h3>
+            <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white">Recent Scam Alerts</h3>
 
             {radarLoading ? (
-              <div className="flex items-center justify-center py-8 text-slate-400 text-xs gap-2">
-                <Loader2 className="w-4 h-4 animate-spin text-indigo-400" />
+              <div className="flex items-center justify-center py-8 text-slate-500 dark:text-slate-400 text-xs gap-2">
+                <Loader2 className="w-4 h-4 animate-spin text-indigo-500 dark:text-indigo-400" />
                 <span>Loading alerts...</span>
               </div>
             ) : recentAlerts.length === 0 ? (
-              <p className="text-xs text-slate-400 py-4">No verified alerts yet.</p>
+              <p className="text-xs text-slate-500 dark:text-slate-400 py-4">No verified alerts yet.</p>
             ) : (
               <div className="space-y-2.5">
                 {recentAlerts.map((alert) => (
                   <div
                     key={alert.id}
-                    className="rounded-xl bg-slate-950/70 border border-slate-800 p-3 hover:border-slate-700 transition-colors"
+                    className="rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 p-3 hover:border-indigo-400/50 transition-colors"
                   >
-                    <div className="flex items-center justify-between gap-2 text-xs font-bold text-white">
+                    <div className="flex items-center justify-between gap-2 text-xs font-bold text-slate-900 dark:text-white">
                       <div className="flex items-center gap-2 min-w-0">
                         <span className="w-2 h-2 rounded-full bg-rose-500 shrink-0" />
                         <span className="truncate">{alert.companyName}</span>
