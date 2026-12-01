@@ -110,7 +110,7 @@ export default function AdminDashboard() {
   if (authLoading) {
     return (
       <div className="max-w-5xl mx-auto px-4 py-16 flex justify-center">
-        <Loader2 className="w-8 h-8 animate-spin text-indigo-600" />
+        <Loader2 className="w-8 h-8 animate-spin text-indigo-400" />
       </div>
     );
   }
@@ -119,17 +119,17 @@ export default function AdminDashboard() {
   if (!user || !isAdmin) {
     return (
       <div className="max-w-xl mx-auto px-4 sm:px-6 py-14">
-        <div className="rounded-3xl bg-white border border-rose-200 shadow-sm p-8 text-center space-y-4">
-          <div className="w-14 h-14 rounded-2xl bg-rose-50 border border-rose-200 flex items-center justify-center mx-auto">
-            <Lock className="w-7 h-7 text-rose-600" />
+        <div className="rounded-3xl bg-slate-900/90 border border-rose-500/30 shadow-xl p-8 text-center space-y-4">
+          <div className="w-14 h-14 rounded-2xl bg-rose-500/15 border border-rose-500/30 flex items-center justify-center mx-auto">
+            <Lock className="w-7 h-7 text-rose-400" />
           </div>
-          <h1 className="text-2xl font-extrabold text-slate-900">Access Denied</h1>
-          <p className="text-sm text-slate-600 leading-relaxed">
+          <h1 className="text-2xl font-extrabold text-white">Access Denied</h1>
+          <p className="text-sm text-slate-300 leading-relaxed">
             এই অ্যাডমিন ড্যাশবোর্ডটি শুধুমাত্র অনুমোদিত মডারেটরের জন্য সংরক্ষিত।
             {user ? (
               <>
                 {' '}
-                বর্তমান লগইন করা ইমেইল: <code className="text-rose-700">{user.email}</code>
+                বর্তমান লগইন করা ইমেইল: <code className="text-rose-300">{user.email}</code>
               </>
             ) : (
               ' অনুগ্রহ করে অনুমোদিত অ্যাডমিন Google অ্যাকাউন্ট দিয়ে সাইন-ইন করুন।'
@@ -141,7 +141,7 @@ export default function AdminDashboard() {
               <button
                 type="button"
                 onClick={() => login(isLiveMode ? undefined : 'admin')}
-                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm min-h-[44px]"
+                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm min-h-[44px]"
               >
                 <LogIn className="w-4 h-4" />
                 <span>{isLiveMode ? 'Google Sign-In' : `Sign in as Demo Admin (${adminEmail})`}</span>
@@ -151,14 +151,14 @@ export default function AdminDashboard() {
               <button
                 type="button"
                 onClick={() => login('admin')}
-                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-sm min-h-[44px]"
+                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm min-h-[44px]"
               >
                 <span>Switch to Demo Admin</span>
               </button>
             )}
             <Link
               to="/"
-              className="inline-flex items-center justify-center px-5 py-2.5 rounded-xl border border-slate-200 hover:bg-slate-100 text-slate-700 font-semibold text-sm min-h-[44px]"
+              className="inline-flex items-center justify-center px-5 py-2.5 rounded-xl border border-slate-700 hover:bg-slate-800 text-slate-300 font-semibold text-sm min-h-[44px]"
             >
               Back to Home
             </Link>
@@ -180,14 +180,14 @@ export default function AdminDashboard() {
       {/* Header + 1-Click Seed Button */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-indigo-100 text-indigo-800 text-xs font-bold mb-2">
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-indigo-500/15 border border-indigo-500/30 text-indigo-300 text-xs font-bold mb-2">
             <ShieldAlert className="w-3.5 h-3.5" />
             <span>Protected Moderation Panel</span>
           </span>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-white">
             অ্যাডমিন মডারেশন ড্যাশবোর্ড
           </h1>
-          <p className="text-sm text-slate-600 mt-1">
+          <p className="text-sm text-slate-400 mt-1">
             Pending রিপোর্ট যাচাই করে Approve অথবা Reject করুন।
           </p>
         </div>
@@ -196,7 +196,7 @@ export default function AdminDashboard() {
           type="button"
           disabled={seeding}
           onClick={handleSeedDemoData}
-          className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs sm:text-sm shadow-sm transition-colors min-h-[44px] shrink-0"
+          className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs sm:text-sm shadow-sm transition-colors min-h-[44px] shrink-0"
         >
           {seeding ? (
             <Loader2 className="w-4 h-4 animate-spin" />
@@ -209,50 +209,50 @@ export default function AdminDashboard() {
 
       {/* Live Stats Grid */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-        <div className="rounded-2xl bg-white border border-slate-200 p-4 sm:p-5 shadow-sm">
-          <div className="flex items-center justify-between text-slate-500 text-xs font-semibold">
+        <div className="rounded-2xl bg-slate-900/90 border border-slate-800 p-4 sm:p-5 shadow-lg">
+          <div className="flex items-center justify-between text-slate-400 text-xs font-semibold">
             <span>মোট স্ক্যান (Total Scans)</span>
-            <Activity className="w-4 h-4 text-indigo-600" />
+            <Activity className="w-4 h-4 text-indigo-400" />
           </div>
-          <div className="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2">
+          <div className="text-2xl sm:text-3xl font-extrabold text-white mt-2">
             {scanStats.totalScans}
           </div>
-          <div className="text-xs text-slate-500 mt-1">
+          <div className="text-xs text-slate-400 mt-1">
             High Risk: {scanStats.highRiskScans}
           </div>
         </div>
 
-        <div className="rounded-2xl bg-amber-50/70 border border-amber-200 p-4 sm:p-5 shadow-sm">
-          <div className="flex items-center justify-between text-amber-800 text-xs font-semibold">
+        <div className="rounded-2xl bg-amber-950/30 border border-amber-500/30 p-4 sm:p-5 shadow-lg">
+          <div className="flex items-center justify-between text-amber-300 text-xs font-semibold">
             <span>পেন্ডিং রিপোর্ট (Pending)</span>
-            <Clock className="w-4 h-4 text-amber-600" />
+            <Clock className="w-4 h-4 text-amber-400" />
           </div>
-          <div className="text-2xl sm:text-3xl font-extrabold text-amber-900 mt-2">
+          <div className="text-2xl sm:text-3xl font-extrabold text-amber-300 mt-2">
             {pendingCount}
           </div>
-          <div className="text-xs text-amber-700 mt-1">Awaiting review</div>
+          <div className="text-xs text-amber-400/80 mt-1">Awaiting review</div>
         </div>
 
-        <div className="rounded-2xl bg-emerald-50/70 border border-emerald-200 p-4 sm:p-5 shadow-sm">
-          <div className="flex items-center justify-between text-emerald-800 text-xs font-semibold">
+        <div className="rounded-2xl bg-emerald-950/30 border border-emerald-500/30 p-4 sm:p-5 shadow-lg">
+          <div className="flex items-center justify-between text-emerald-300 text-xs font-semibold">
             <span>ভেরিফায়েড রিপোর্ট (Verified)</span>
-            <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+            <CheckCircle2 className="w-4 h-4 text-emerald-400" />
           </div>
-          <div className="text-2xl sm:text-3xl font-extrabold text-emerald-900 mt-2">
+          <div className="text-2xl sm:text-3xl font-extrabold text-emerald-300 mt-2">
             {verifiedCount}
           </div>
-          <div className="text-xs text-emerald-700 mt-1">Live on Scam Board</div>
+          <div className="text-xs text-emerald-400/80 mt-1">Live on Scam Board</div>
         </div>
 
-        <div className="rounded-2xl bg-white border border-slate-200 p-4 sm:p-5 shadow-sm">
-          <div className="flex items-center justify-between text-slate-500 text-xs font-semibold">
+        <div className="rounded-2xl bg-slate-900/90 border border-slate-800 p-4 sm:p-5 shadow-lg">
+          <div className="flex items-center justify-between text-slate-400 text-xs font-semibold">
             <span>বাতিল রিপোর্ট (Rejected)</span>
-            <Database className="w-4 h-4 text-rose-500" />
+            <Database className="w-4 h-4 text-rose-400" />
           </div>
-          <div className="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2">
+          <div className="text-2xl sm:text-3xl font-extrabold text-white mt-2">
             {rejectedCount}
           </div>
-          <div className="text-xs text-slate-500 mt-1">Filtered out</div>
+          <div className="text-xs text-slate-400 mt-1">Filtered out</div>
         </div>
       </div>
 
@@ -270,8 +270,8 @@ export default function AdminDashboard() {
             onClick={() => setStatusFilter(tab.key)}
             className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border transition-colors min-h-[40px] ${
               statusFilter === tab.key
-                ? 'bg-indigo-600 border-indigo-600 text-white shadow-sm'
-                : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'
+                ? 'bg-indigo-600 border-indigo-500 text-white shadow-sm'
+                : 'bg-slate-900 border-slate-800 text-slate-300 hover:bg-slate-800'
             }`}
           >
             {tab.label}
@@ -281,11 +281,11 @@ export default function AdminDashboard() {
 
       {/* Moderation Queue */}
       {loading ? (
-        <div className="rounded-2xl bg-white border border-slate-200 p-12 flex justify-center">
-          <Loader2 className="w-8 h-8 animate-spin text-indigo-600" />
+        <div className="rounded-2xl bg-slate-900/90 border border-slate-800 p-12 flex justify-center">
+          <Loader2 className="w-8 h-8 animate-spin text-indigo-400" />
         </div>
       ) : filteredReports.length === 0 ? (
-        <div className="rounded-2xl bg-white border border-slate-200 p-10 text-center text-sm text-slate-500">
+        <div className="rounded-2xl bg-slate-900/90 border border-slate-800 p-10 text-center text-sm text-slate-400">
           এই ক্যাটাগরিতে কোনো রিপোর্ট নেই।
         </div>
       ) : (
@@ -293,47 +293,48 @@ export default function AdminDashboard() {
           {filteredReports.map((report) => (
             <div
               key={report.id}
-              className="rounded-2xl bg-white border border-slate-200 shadow-sm p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4"
+              className="rounded-2xl bg-slate-900/90 border border-slate-800 shadow-lg p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4"
             >
               <div className="space-y-2 flex-1">
                 <div className="flex flex-wrap items-center gap-2">
-                  <h3 className="text-base sm:text-lg font-bold text-slate-900">
+                  <h3 className="text-base sm:text-lg font-bold text-white">
                     {report.companyName}
                   </h3>
-                  <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200">
+                  <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-800 text-slate-300 border border-slate-700">
                     {report.category}
                   </span>
                   <span
                     className={`px-2.5 py-0.5 rounded-full text-xs font-bold uppercase ${
                       report.status === 'verified'
-                        ? 'bg-emerald-100 text-emerald-800'
+                        ? 'bg-emerald-500/20 text-emerald-300'
                         : report.status === 'rejected'
-                        ? 'bg-rose-100 text-rose-800'
-                        : 'bg-amber-100 text-amber-800'
+                        ? 'bg-rose-500/20 text-rose-300'
+                        : 'bg-amber-500/20 text-amber-300'
                     }`}
                   >
                     {report.status}
                   </span>
                   {Number(report.amountDemanded) > 0 && (
-                    <span className="px-2 py-0.5 rounded bg-rose-50 text-rose-700 text-xs font-bold">
+                    <span className="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 text-xs font-bold">
                       ₹{report.amountDemanded}
                     </span>
                   )}
                 </div>
 
-                <p className="text-sm text-slate-700 leading-relaxed">{report.description}</p>
+                <p className="text-sm text-slate-300 leading-relaxed">{report.description}</p>
 
-                <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-500 [overflow-wrap:anywhere]">
+                <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-400 [overflow-wrap:anywhere]">
                   <span>
-                    <strong>Contact:</strong> {report.contactInfo}
+                    <strong className="text-slate-200">Contact:</strong> {report.contactInfo}
                   </span>
                   {report.websiteUrl && (
                     <span>
-                      <strong>URL:</strong> {report.websiteUrl}
+                      <strong className="text-slate-200">URL:</strong> {report.websiteUrl}
                     </span>
                   )}
                   <span>
-                    <strong>Reporter:</strong> {report.reporterName} ({report.reporterEmail || 'N/A'})
+                    <strong className="text-slate-200">Reporter:</strong> {report.reporterName} (
+                    {report.reporterEmail || 'N/A'})
                   </span>
                 </div>
               </div>
@@ -344,7 +345,7 @@ export default function AdminDashboard() {
                     type="button"
                     disabled={busyId === report.id}
                     onClick={() => handleModerate(report.id, 'verified')}
-                    className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm min-h-[44px]"
+                    className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm min-h-[44px]"
                   >
                     <CheckCircle2 className="w-4 h-4" />
                     <span>Approve</span>
@@ -356,7 +357,7 @@ export default function AdminDashboard() {
                     type="button"
                     disabled={busyId === report.id}
                     onClick={() => handleModerate(report.id, 'rejected')}
-                    className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs sm:text-sm min-h-[44px]"
+                    className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs sm:text-sm min-h-[44px]"
                   >
                     <XCircle className="w-4 h-4" />
                     <span>Reject</span>

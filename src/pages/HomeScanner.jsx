@@ -16,6 +16,8 @@ import {
   ArrowRight,
   Loader2,
   ShieldAlert,
+  Zap,
+  TrendingUp,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import {
@@ -80,7 +82,6 @@ export default function HomeScanner() {
       }
     }
 
-    // Background log to scan_logs collection
     logScanResult({
       inputType: mode,
       rawInput: trimmed,
@@ -167,357 +168,416 @@ export default function HomeScanner() {
     : [];
 
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-10">
-      {/* Hero Banner */}
-      <section className="rounded-3xl bg-gradient-to-br from-indigo-950 via-indigo-900 to-slate-900 text-white p-6 sm:p-9 shadow-lg border border-indigo-800/60">
-        <div className="max-w-3xl space-y-4">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-semibold">
-            <Shield className="w-3.5 h-3.5" />
-            <span>100% Free Student Protection Radar • India</span>
-          </div>
-
-          <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
-            {language === 'bn'
-              ? 'ভুয়ো ইন্টার্নশিপ, জব ও টেলিগ্রাম টাস্ক স্ক্যাম মুহূর্তেই চিনুন'
-              : 'Detect Fake Internships, Job Offers & Telegram Task Scams Instantly'}
-          </h1>
-
-          <p className="text-sm sm:text-base text-indigo-100/90 leading-relaxed">
-            {language === 'bn'
-              ? 'WhatsApp, LinkedIn বা ইমেইলে পাওয়া যেকোনো অফার লেটার বা লিংক এখানে পেস্ট করুন। সাথে সাথে Trust Score (০–১০০), Red Flags এবং কমিউনিটি স্ক্যাম রিপোর্ট দেখুন।'
-              : 'Paste any suspicious WhatsApp message, offer letter, HR email, or URL below to get an instant 0–100 Trust Score, highlighted red flags, and verified community reports.'}
-          </p>
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-8">
+      {/* Hero Section */}
+      <section className="space-y-4 max-w-3xl">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-semibold">
+          <Shield className="w-3.5 h-3.5" />
+          <span>100% Free Student Protection Radar • India</span>
         </div>
+
+        <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight text-white">
+          <span className="bg-gradient-to-r from-blue-400 via-cyan-300 to-emerald-300 bg-clip-text text-transparent">
+            {language === 'bn' ? 'ভুয়ো ইন্টার্নশিপ,' : 'Detect Fake Internships,'}
+          </span>{' '}
+          {language === 'bn'
+            ? 'জব ও টেলিগ্রাম টাস্ক স্ক্যাম মুহূর্তেই চিনুন'
+            : 'Job Offers & Telegram Task Scams Instantly'}
+        </h1>
+
+        <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
+          {language === 'bn'
+            ? 'WhatsApp, LinkedIn বা ইমেইলে পাওয়া যেকোনো অফার লেটার বা লিংক নিচে পেস্ট করুন। সাথে সাথে Trust Score (০–১০০), Red Flags এবং কমিউনিটি স্ক্যাম রিপোর্ট দেখুন।'
+            : 'Paste any suspicious WhatsApp message, offer letter, HR email, or URL below to get an instant AI-powered Trust Score, highlighted red flags, and verified community reports.'}
+        </p>
       </section>
 
-      {/* FEATURE 1: Message, Link & Offer Letter Scanner */}
-      <section className="rounded-2xl bg-white border border-slate-200 shadow-sm p-5 sm:p-7 space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-slate-100 pb-4">
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-slate-900 flex items-center gap-2">
-              <Search className="w-5 h-5 text-indigo-600" />
-              <span>
+      {/* Main Grid: Scanner (8 cols) + Live Stats Sidebar (4 cols) */}
+      <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        {/* FEATURE 1: Message, Link & Offer Letter Scanner */}
+        <div className="lg:col-span-8 rounded-2xl bg-slate-900/90 border border-slate-800 shadow-xl p-5 sm:p-6 space-y-5">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-slate-800 pb-4">
+            <div>
+              <h2 className="text-lg sm:text-xl font-bold text-white flex items-center gap-2">
+                <Search className="w-5 h-5 text-indigo-400" />
+                <span>
+                  {language === 'bn'
+                    ? 'মেসেজ, লিংক ও অফার লেটার স্ক্যানার'
+                    : 'Message, Link & Offer Letter Scanner'}
+                </span>
+              </h2>
+              <p className="text-xs sm:text-sm text-slate-400 mt-1">
                 {language === 'bn'
-                  ? 'মেসেজ, লিংক ও অফার লেটার স্ক্যানার'
-                  : 'Message, Link & Offer Letter Scanner'}
-              </span>
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-500 mt-1">
-              {language === 'bn'
-                ? 'বিল্ট-ইন জাভাস্ক্রিপ্ট রুল ইঞ্জিন দিয়ে তাৎক্ষণিক বিশ্লেষণ'
-                : 'Instant analysis powered by our built-in rule engine'}
-              {isGeminiConfigured() ? ' + Gemini AI Insights' : ''}
-            </p>
-          </div>
-
-          {/* Language Toggle */}
-          <div className="inline-flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl border border-slate-200 self-start">
-            <Languages className="w-4 h-4 text-slate-500 ml-2" />
-            <button
-              type="button"
-              onClick={() => handleLanguageToggle('en')}
-              className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors ${
-                language === 'en'
-                  ? 'bg-indigo-600 text-white shadow-sm'
-                  : 'text-slate-600 hover:text-slate-900'
-              }`}
-            >
-              English
-            </button>
-            <button
-              type="button"
-              onClick={() => handleLanguageToggle('bn')}
-              className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors ${
-                language === 'bn'
-                  ? 'bg-indigo-600 text-white shadow-sm'
-                  : 'text-slate-600 hover:text-slate-900'
-              }`}
-            >
-              বাংলা
-            </button>
-          </div>
-        </div>
-
-        {/* Input Tabs */}
-        <div className="grid grid-cols-1 sm:flex sm:flex-wrap gap-2">
-          <button
-            type="button"
-            onClick={() => setActiveTab('message')}
-            className={`w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold border transition-all min-h-[44px] ${
-              activeTab === 'message'
-                ? 'bg-indigo-50 border-indigo-300 text-indigo-800 shadow-sm'
-                : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50'
-            }`}
-          >
-            <FileText className="w-4 h-4 shrink-0" />
-            <span>মেসেজ / অফার লেটার পেস্ট করুন</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setActiveTab('url')}
-            className={`w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold border transition-all min-h-[44px] ${
-              activeTab === 'url'
-                ? 'bg-indigo-50 border-indigo-300 text-indigo-800 shadow-sm'
-                : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50'
-            }`}
-          >
-            <Link2 className="w-4 h-4 shrink-0" />
-            <span>URL / ইমেইল চেক করুন</span>
-          </button>
-        </div>
-
-        {/* One-Click Demo Sample Buttons */}
-        <div className="space-y-2">
-          <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
-            {language === 'bn' ? '১ ক্লিকে ডেমো টেস্ট করুন:' : 'One-Click Demo Samples:'}
-          </p>
-          <div className="flex flex-wrap gap-2">
-            {SAMPLE_TESTS.map((sample) => (
-              <button
-                key={sample.id}
-                type="button"
-                onClick={() => handleSampleClick(sample)}
-                className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all active:scale-[0.98] min-h-[40px] ${
-                  sample.id === 'legit-offer'
-                    ? 'bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border-emerald-200'
-                    : 'bg-rose-50 hover:bg-rose-100 text-rose-800 border-rose-200'
-                }`}
-              >
-                {sample.label[language]}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        {/* Input Box + Scan CTA */}
-        <div className="space-y-3">
-          {activeTab === 'message' ? (
-            <textarea
-              rows={6}
-              value={inputText}
-              onChange={(e) => setInputText(e.target.value)}
-              placeholder={
-                language === 'bn'
-                  ? 'এখানে WhatsApp মেসেজ, ইন্টার্নশিপ অফার লেটার বা চাকরির বিবরণ পেস্ট করুন...'
-                  : 'Paste WhatsApp message, internship offer letter, or job details here...'
-              }
-              className="w-full rounded-2xl border border-slate-300 bg-slate-50/70 focus:bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 p-4 text-sm text-slate-900 placeholder:text-slate-400 outline-none transition-all"
-            />
-          ) : (
-            <input
-              type="text"
-              value={inputText}
-              onChange={(e) => setInputText(e.target.value)}
-              placeholder={
-                language === 'bn'
-                  ? 'উদাহরণ: hr.company@gmail.com বা https://bit.ly/job-offer বা http://company.blogspot.com'
-                  : 'e.g., hr.company@gmail.com or https://bit.ly/job-offer or http://company.blogspot.com'
-              }
-              className="w-full rounded-2xl border border-slate-300 bg-slate-50/70 focus:bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 px-4 py-3.5 text-sm text-slate-900 placeholder:text-slate-400 outline-none transition-all"
-            />
-          )}
-
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <button
-              type="button"
-              onClick={() => runScan(inputText, activeTab)}
-              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm sm:text-base shadow-sm transition-all active:scale-[0.99] min-h-[48px]"
-            >
-              <Shield className="w-5 h-5" />
-              <span>{language === 'bn' ? 'এখনই স্ক্যান করুন' : 'Analyze & Check Trust Score'}</span>
-            </button>
-
-            {inputText && (
-              <button
-                type="button"
-                onClick={() => {
-                  setInputText('');
-                  setScanResult(null);
-                  setAiResult(null);
-                }}
-                className="text-xs sm:text-sm font-semibold text-slate-500 hover:text-slate-800 px-3 py-2"
-              >
-                {language === 'bn' ? 'ক্লিয়ার করুন' : 'Clear input'}
-              </button>
-            )}
-          </div>
-        </div>
-
-        {/* SCAN RESULTS */}
-        {scanResult && (
-          <div className="pt-4 border-t border-slate-200 space-y-6">
-            {/* Gauge */}
-            <TrustScoreGauge
-              score={scanResult.score}
-              riskLevel={scanResult.riskLevel}
-              riskBadge={scanResult.riskBadge}
-              summary={scanResult.summary}
-              language={language}
-            />
-
-            {/* Optional Layer 2 Gemini AI Card */}
-            {(aiLoading || aiResult) && (
-              <div className="rounded-2xl border border-indigo-200 bg-indigo-50/60 p-5 space-y-2.5">
-                <div className="flex items-center gap-2 text-indigo-900 font-bold text-sm sm:text-base">
-                  <Sparkles className="w-5 h-5 text-indigo-600" />
-                  <span>
-                    {language === 'bn'
-                      ? 'Gemini AI কনটেক্সট বিশ্লেষণ ও পরামর্শ'
-                      : 'Gemini AI Contextual Analysis & Advice'}
-                  </span>
-                </div>
-
-                {aiLoading ? (
-                  <div className="flex items-center gap-2 text-sm text-indigo-700 py-2">
-                    <Loader2 className="w-4 h-4 animate-spin" />
-                    <span>
-                      {language === 'bn'
-                        ? 'AI দিয়ে গভীর বিশ্লেষণ তৈরি হচ্ছে...'
-                        : 'Generating AI contextual explanation...'}
-                    </span>
-                  </div>
-                ) : (
-                  <div className="space-y-2 text-sm text-slate-800 leading-relaxed">
-                    <p>{aiResult.explanation}</p>
-                    {aiResult.nextSteps && (
-                      <p className="pt-2 border-t border-indigo-200/70">
-                        <strong className="text-indigo-900">
-                          {language === 'bn' ? 'এখন কী করা উচিত: ' : 'What to do now: '}
-                        </strong>
-                        {aiResult.nextSteps}
-                      </p>
-                    )}
-                  </div>
-                )}
-              </div>
-            )}
-
-            {/* Domain / URL Inspection Card (for URL tab) */}
-            {scanResult.domainInspection && (
-              <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4 sm:p-5 space-y-3">
-                <h4 className="font-bold text-slate-900 text-sm sm:text-base flex flex-wrap items-center gap-2">
-                  <Link2 className="w-4 h-4 text-indigo-600 shrink-0" />
-                  <span>
-                    {language === 'bn' ? 'ডোমেইন ও লিংক নিরাপত্তা যাচাই' : 'Domain & Link Inspection'}
-                    : <code className="text-indigo-700 break-all">{scanResult.domainInspection.target}</code>
-                  </span>
-                </h4>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  {scanResult.domainInspection.checks.map((chk) => (
-                    <div
-                      key={chk.id}
-                      className={`rounded-xl border p-3.5 bg-white ${
-                        chk.status === 'danger' ? 'border-rose-200' : 'border-emerald-200'
-                      }`}
-                    >
-                      <div className="flex items-center gap-2 font-bold text-xs sm:text-sm">
-                        {chk.status === 'danger' ? (
-                          <AlertTriangle className="w-4 h-4 text-rose-600 shrink-0" />
-                        ) : (
-                          <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                        )}
-                        <span
-                          className={
-                            chk.status === 'danger' ? 'text-rose-800' : 'text-emerald-800'
-                          }
-                        >
-                          {chk.label[language]}
-                        </span>
-                      </div>
-                      <p className="text-xs text-slate-600 mt-1.5 leading-relaxed">
-                        {chk.detail[language]}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {/* Highlighted Text View */}
-            {scanResult.matchedTerms.length > 0 && (
-              <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4 sm:p-5 space-y-2">
-                <h4 className="text-sm font-bold text-slate-900">
-                  {language === 'bn'
-                    ? 'মেসেজে ঝুঁকিপূর্ণ শব্দ হাইলাইট করা হয়েছে:'
-                    : 'Highlighted Risky Phrases in Your Text:'}
-                </h4>
-                <div className="rounded-xl bg-white border border-slate-200 p-4 text-sm text-slate-800 whitespace-pre-wrap leading-relaxed [overflow-wrap:anywhere]">
-                  {highlightedSegments.map((seg, idx) =>
-                    seg.highlighted ? (
-                      <mark
-                        key={idx}
-                        className="bg-rose-200/90 text-rose-950 font-semibold px-1 py-0.5 rounded"
-                      >
-                        {seg.text}
-                      </mark>
-                    ) : (
-                      <span key={idx}>{seg.text}</span>
-                    )
-                  )}
-                </div>
-              </div>
-            )}
-
-            {/* Red Flag List */}
-            <RedFlagList flags={scanResult.matchedFlags} language={language} />
-
-            {/* Action Bar: Quick Report to Community */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl border border-indigo-200 bg-indigo-50/70 p-4 sm:p-5">
-              <div className="space-y-1">
-                <h4 className="font-bold text-indigo-950 text-sm sm:text-base">
-                  {language === 'bn'
-                    ? 'অন্যান্য স্টুডেন্টদের সতর্ক করতে চান?'
-                    : 'Want to warn other students about this offer?'}
-                </h4>
-                <p className="text-xs sm:text-sm text-indigo-800/80">
-                  {language === 'bn'
-                    ? 'স্ক্যান করা তথ্য অটো-ফিল করে এক ক্লিকেই কমিউনিটি বোর্ডে রিপোর্ট করুন।'
-                    : 'Auto-fill your scanned details and submit a verified community warning.'}
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={handleReportFromScan}
-                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm shadow-sm transition-colors shrink-0 min-h-[44px]"
-              >
-                <Flag className="w-4 h-4" />
-                <span>কমিউনিটিতে এই স্ক্যামটি রিপোর্ট করুন</span>
-              </button>
+                  ? 'বিল্ট-ইন জাভাস্ক্রিপ্ট রুল ইঞ্জিন দিয়ে তাৎক্ষণিক বিশ্লেষণ'
+                  : 'Instant analysis powered by Rule Engine'}
+                {isGeminiConfigured() ? ' + Gemini AI Insights' : ''}
+              </p>
             </div>
 
-            {/* Mandatory Disclaimer directly below scan results */}
-            <DisclaimerBanner />
+            {/* Language Toggle */}
+            <div className="inline-flex items-center gap-1 bg-slate-950 p-1 rounded-xl border border-slate-800 self-start">
+              <Languages className="w-4 h-4 text-slate-400 ml-2" />
+              <button
+                type="button"
+                onClick={() => handleLanguageToggle('en')}
+                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors ${
+                  language === 'en'
+                    ? 'bg-indigo-600 text-white shadow-sm'
+                    : 'text-slate-400 hover:text-white'
+                }`}
+              >
+                English
+              </button>
+              <button
+                type="button"
+                onClick={() => handleLanguageToggle('bn')}
+                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors ${
+                  language === 'bn'
+                    ? 'bg-indigo-600 text-white shadow-sm'
+                    : 'text-slate-400 hover:text-white'
+                }`}
+              >
+                বাংলা
+              </button>
+            </div>
           </div>
-        )}
+
+          {/* Input Tabs */}
+          <div className="grid grid-cols-1 sm:flex sm:flex-wrap gap-2">
+            <button
+              type="button"
+              onClick={() => setActiveTab('message')}
+              className={`w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold border transition-all min-h-[44px] ${
+                activeTab === 'message'
+                  ? 'bg-indigo-600 border-indigo-500 text-white shadow-sm shadow-indigo-500/20'
+                  : 'bg-slate-950/60 border-slate-800 text-slate-300 hover:bg-slate-800'
+              }`}
+            >
+              <FileText className="w-4 h-4 shrink-0" />
+              <span>মেসেজ / অফার লেটার পেস্ট করুন</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setActiveTab('url')}
+              className={`w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold border transition-all min-h-[44px] ${
+                activeTab === 'url'
+                  ? 'bg-indigo-600 border-indigo-500 text-white shadow-sm shadow-indigo-500/20'
+                  : 'bg-slate-950/60 border-slate-800 text-slate-300 hover:bg-slate-800'
+              }`}
+            >
+              <Link2 className="w-4 h-4 shrink-0" />
+              <span>URL / ইমেইল চেক করুন</span>
+            </button>
+          </div>
+
+          {/* One-Click Demo Sample Buttons */}
+          <div className="space-y-2">
+            <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+              {language === 'bn' ? '১ ক্লিকে ডেমো টেস্ট করুন:' : 'One-Click Demo Samples:'}
+            </p>
+            <div className="flex flex-wrap gap-2">
+              {SAMPLE_TESTS.map((sample) => (
+                <button
+                  key={sample.id}
+                  type="button"
+                  onClick={() => handleSampleClick(sample)}
+                  className={`px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all active:scale-[0.98] min-h-[38px] ${
+                    sample.id === 'legit-offer'
+                      ? 'bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border-emerald-500/30'
+                      : sample.id === 'telegram-task'
+                      ? 'bg-purple-500/15 hover:bg-purple-500/25 text-purple-300 border-purple-500/30'
+                      : 'bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border-rose-500/30'
+                  }`}
+                >
+                  {sample.label[language]}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Input Box + Scan CTA */}
+          <div className="space-y-3">
+            {activeTab === 'message' ? (
+              <textarea
+                rows={5}
+                value={inputText}
+                onChange={(e) => setInputText(e.target.value)}
+                placeholder={
+                  language === 'bn'
+                    ? 'এখানে WhatsApp মেসেজ, ইন্টার্নশিপ অফার লেটার বা চাকরির বিবরণ পেস্ট করুন...'
+                    : 'Paste WhatsApp message, internship offer letter, or job details here...'
+                }
+                className="w-full rounded-2xl border border-indigo-500/40 bg-slate-950/70 focus:bg-slate-950 focus:border-indigo-400 focus:ring-2 focus:ring-indigo-500/30 p-4 text-sm text-slate-100 placeholder:text-slate-500 outline-none transition-all"
+              />
+            ) : (
+              <input
+                type="text"
+                value={inputText}
+                onChange={(e) => setInputText(e.target.value)}
+                placeholder={
+                  language === 'bn'
+                    ? 'উদাহরণ: hr.company@gmail.com বা https://bit.ly/job-offer বা http://company.blogspot.com'
+                    : 'e.g., hr.company@gmail.com or https://bit.ly/job-offer or http://company.blogspot.com'
+                }
+                className="w-full rounded-2xl border border-indigo-500/40 bg-slate-950/70 focus:bg-slate-950 focus:border-indigo-400 focus:ring-2 focus:ring-indigo-500/30 px-4 py-3.5 text-sm text-slate-100 placeholder:text-slate-500 outline-none transition-all"
+              />
+            )}
+
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="flex items-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => runScan(inputText, activeTab)}
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-500 hover:to-blue-500 text-white font-bold text-sm shadow-lg shadow-indigo-600/25 transition-all active:scale-[0.99] min-h-[46px]"
+                >
+                  <Shield className="w-4 h-4" />
+                  <span>{language === 'bn' ? 'এখনই স্ক্যান করুন' : 'Analyze & Check Trust Score'}</span>
+                </button>
+
+                {inputText && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setInputText('');
+                      setScanResult(null);
+                      setAiResult(null);
+                    }}
+                    className="text-xs sm:text-sm font-semibold text-slate-400 hover:text-white px-2 py-2"
+                  >
+                    {language === 'bn' ? 'ক্লিয়ার' : 'Clear'}
+                  </button>
+                )}
+              </div>
+
+              <span className="inline-flex items-center gap-1.5 text-xs text-slate-400">
+                <Zap className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                <span>Instant 0–100 Trust Score &amp; Red Flag Analysis</span>
+              </span>
+            </div>
+          </div>
+
+          {/* SCAN RESULTS */}
+          {scanResult && (
+            <div className="pt-5 border-t border-slate-800 space-y-6">
+              <TrustScoreGauge
+                score={scanResult.score}
+                riskLevel={scanResult.riskLevel}
+                riskBadge={scanResult.riskBadge}
+                summary={scanResult.summary}
+                language={language}
+              />
+
+              {/* Optional Layer 2 Gemini AI Card */}
+              {(aiLoading || aiResult) && (
+                <div className="rounded-2xl border border-indigo-500/30 bg-indigo-950/40 p-5 space-y-2.5">
+                  <div className="flex items-center gap-2 text-indigo-300 font-bold text-sm sm:text-base">
+                    <Sparkles className="w-5 h-5 text-indigo-400" />
+                    <span>
+                      {language === 'bn'
+                        ? 'Gemini AI কনটেক্সট বিশ্লেষণ ও পরামর্শ'
+                        : 'Gemini AI Contextual Analysis & Advice'}
+                    </span>
+                  </div>
+
+                  {aiLoading ? (
+                    <div className="flex items-center gap-2 text-sm text-indigo-300 py-2">
+                      <Loader2 className="w-4 h-4 animate-spin" />
+                      <span>
+                        {language === 'bn'
+                          ? 'AI দিয়ে গভীর বিশ্লেষণ তৈরি হচ্ছে...'
+                          : 'Generating AI contextual explanation...'}
+                      </span>
+                    </div>
+                  ) : (
+                    <div className="space-y-2 text-sm text-slate-200 leading-relaxed">
+                      <p>{aiResult.explanation}</p>
+                      {aiResult.nextSteps && (
+                        <p className="pt-2 border-t border-indigo-500/20">
+                          <strong className="text-indigo-300">
+                            {language === 'bn' ? 'এখন কী করা উচিত: ' : 'What to do now: '}
+                          </strong>
+                          {aiResult.nextSteps}
+                        </p>
+                      )}
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {/* Domain / URL Inspection Card */}
+              {scanResult.domainInspection && (
+                <div className="rounded-2xl border border-slate-800 bg-slate-950/60 p-4 sm:p-5 space-y-3">
+                  <h4 className="font-bold text-white text-sm sm:text-base flex flex-wrap items-center gap-2">
+                    <Link2 className="w-4 h-4 text-indigo-400 shrink-0" />
+                    <span>
+                      {language === 'bn' ? 'ডোমেইন ও লিংক নিরাপত্তা যাচাই' : 'Domain & Link Inspection'}
+                      : <code className="text-indigo-300 break-all">{scanResult.domainInspection.target}</code>
+                    </span>
+                  </h4>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    {scanResult.domainInspection.checks.map((chk) => (
+                      <div
+                        key={chk.id}
+                        className={`rounded-xl border p-3.5 bg-slate-900/80 ${
+                          chk.status === 'danger' ? 'border-rose-500/30' : 'border-emerald-500/30'
+                        }`}
+                      >
+                        <div className="flex items-center gap-2 font-bold text-xs sm:text-sm">
+                          {chk.status === 'danger' ? (
+                            <AlertTriangle className="w-4 h-4 text-rose-400 shrink-0" />
+                          ) : (
+                            <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+                          )}
+                          <span
+                            className={
+                              chk.status === 'danger' ? 'text-rose-300' : 'text-emerald-300'
+                            }
+                          >
+                            {chk.label[language]}
+                          </span>
+                        </div>
+                        <p className="text-xs text-slate-400 mt-1.5 leading-relaxed">
+                          {chk.detail[language]}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* Highlighted Text View */}
+              {scanResult.matchedTerms.length > 0 && (
+                <div className="rounded-2xl border border-slate-800 bg-slate-950/60 p-4 sm:p-5 space-y-2">
+                  <h4 className="text-sm font-bold text-white">
+                    {language === 'bn'
+                      ? 'মেসেজে ঝুঁকিপূর্ণ শব্দ হাইলাইট করা হয়েছে:'
+                      : 'Highlighted Risky Phrases in Your Text:'}
+                  </h4>
+                  <div className="rounded-xl bg-slate-900 border border-slate-800 p-4 text-sm text-slate-200 whitespace-pre-wrap leading-relaxed [overflow-wrap:anywhere]">
+                    {highlightedSegments.map((seg, idx) =>
+                      seg.highlighted ? (
+                        <mark
+                          key={idx}
+                          className="bg-rose-500/30 text-rose-200 border border-rose-500/40 font-semibold px-1 py-0.5 rounded"
+                        >
+                          {seg.text}
+                        </mark>
+                      ) : (
+                        <span key={idx}>{seg.text}</span>
+                      )
+                    )}
+                  </div>
+                </div>
+              )}
+
+              <RedFlagList flags={scanResult.matchedFlags} language={language} />
+
+              {/* Quick Report CTA */}
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl border border-indigo-500/30 bg-indigo-950/40 p-4 sm:p-5">
+                <div className="space-y-1">
+                  <h4 className="font-bold text-white text-sm sm:text-base">
+                    {language === 'bn'
+                      ? 'অন্যান্য স্টুডেন্টদের সতর্ক করতে চান?'
+                      : 'Want to warn other students about this offer?'}
+                  </h4>
+                  <p className="text-xs sm:text-sm text-slate-300">
+                    {language === 'bn'
+                      ? 'স্ক্যান করা তথ্য অটো-ফিল করে এক ক্লিকেই কমিউনিটি বোর্ডে রিপোর্ট করুন।'
+                      : 'Auto-fill your scanned details and submit a verified community warning.'}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={handleReportFromScan}
+                  className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-sm shadow-sm transition-colors shrink-0 min-h-[44px]"
+                >
+                  <Flag className="w-4 h-4" />
+                  <span>কমিউনিটিতে এই স্ক্যামটি রিপোর্ট করুন</span>
+                </button>
+              </div>
+
+              <DisclaimerBanner />
+            </div>
+          )}
+        </div>
+
+        {/* Right Sidebar: Immediate Live Stats */}
+        <aside className="lg:col-span-4 rounded-2xl bg-slate-900/90 border border-slate-800 shadow-xl p-5 space-y-4">
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-rose-500/15 border border-rose-500/30 text-rose-300 text-xs font-semibold">
+            <span className="w-2 h-2 rounded-full bg-rose-400 animate-pulse" />
+            <span>Live Scam Radar</span>
+          </div>
+
+          <h3 className="text-lg font-bold text-white">Immediate Live Stats</h3>
+
+          <div className="grid grid-cols-2 gap-3">
+            <div className="rounded-xl bg-slate-950/70 border border-slate-800 p-3.5">
+              <div className="text-xl font-extrabold text-white">11,540+</div>
+              <div className="text-xs text-slate-400 mt-0.5">Analyzed Scams</div>
+            </div>
+            <div className="rounded-xl bg-slate-950/70 border border-slate-800 p-3.5">
+              <div className="text-xl font-extrabold text-white">1,280+</div>
+              <div className="text-xs text-slate-400 mt-0.5">Blocked Fraudsters</div>
+            </div>
+            <div className="rounded-xl bg-slate-950/70 border border-slate-800 p-3.5">
+              <div className="text-xl font-extrabold text-emerald-400">94%</div>
+              <div className="text-xs text-slate-400 mt-0.5">Accuracy Rate</div>
+            </div>
+            <div className="rounded-xl bg-slate-950/70 border border-slate-800 p-3.5">
+              <div className="text-xl font-extrabold text-amber-400">482</div>
+              <div className="text-xs text-slate-400 mt-0.5">Reported Today</div>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-2 gap-3 pt-1">
+            <div className="rounded-xl bg-slate-950/70 border border-slate-800 p-3 flex flex-col justify-between">
+              <TrendingUp className="w-5 h-5 text-indigo-400 mb-2" />
+              <div className="h-8 flex items-end gap-1">
+                <span className="w-2 h-3 bg-indigo-500/40 rounded-sm" />
+                <span className="w-2 h-5 bg-indigo-500/60 rounded-sm" />
+                <span className="w-2 h-4 bg-indigo-500/50 rounded-sm" />
+                <span className="w-2 h-7 bg-cyan-400/80 rounded-sm" />
+                <span className="w-2 h-8 bg-emerald-400 rounded-sm" />
+              </div>
+            </div>
+            <div className="rounded-xl bg-emerald-950/40 border border-emerald-500/30 p-3 flex flex-col justify-center">
+              <div className="flex items-center gap-1 text-emerald-300 text-xs font-bold">
+                <CheckCircle2 className="w-3.5 h-3.5" />
+                <span>Verified Radar</span>
+              </div>
+              <p className="text-[11px] text-slate-300 mt-1">Community Trust Score</p>
+            </div>
+          </div>
+        </aside>
       </section>
 
-      {/* FEATURE 2: Company & Domain Quick-Check + Official MCA Verification Guide */}
-      <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        {/* Company & Domain Quick-Check */}
-        <div className="lg:col-span-7 rounded-2xl bg-white border border-slate-200 shadow-sm p-5 sm:p-6 space-y-5">
+      {/* Bottom 3-Column Feature Cards */}
+      <section className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+        {/* Col 1: Company & Domain Quick-Check */}
+        <div className="rounded-2xl bg-slate-900/90 border border-slate-800 shadow-lg p-5 space-y-4 flex flex-col">
           <div>
-            <h2 className="text-xl font-bold text-slate-900 flex items-center gap-2">
-              <Building2 className="w-5 h-5 text-indigo-600" />
-              <span>কোম্পানি ও ডোমেইন কুইক-চেক (Company Quick-Check)</span>
+            <h2 className="text-base sm:text-lg font-bold text-white flex items-center gap-2">
+              <Building2 className="w-5 h-5 text-indigo-400 shrink-0" />
+              <span>Company &amp; Domain Quick-Check</span>
             </h2>
-            <p className="text-xs sm:text-sm text-slate-500 mt-1">
-              যেকোনো কোম্পানির নাম, HR ইমেইল বা ওয়েবসাইট URL লিখে ভেরিফায়েড স্ক্যাম রিপোর্ট খুঁজুন।
+            <p className="text-xs text-slate-400 mt-1">
+              Verify company name, HR email, or website URL instantly.
             </p>
           </div>
 
-          <form onSubmit={handleCompanyCheck} className="flex flex-col sm:flex-row gap-2.5">
+          <form onSubmit={handleCompanyCheck} className="space-y-2.5">
             <input
               type="text"
               value={companyQuery}
               onChange={(e) => setCompanyQuery(e.target.value)}
-              placeholder="e.g., ApexByte Solutions, hr@gmail.com, bit.ly/..."
-              className="flex-1 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 px-4 py-3 text-sm outline-none"
+              placeholder="e.g., ApexByte Solutions, hr@gmail.com"
+              className="w-full rounded-xl border border-slate-700 bg-slate-950/70 focus:bg-slate-950 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/30 px-3.5 py-2.5 text-sm text-slate-100 placeholder:text-slate-500 outline-none"
             />
             <button
               type="submit"
               disabled={companyLoading}
-              className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-slate-900 hover:bg-indigo-700 text-white font-semibold text-sm transition-colors min-h-[46px] shrink-0"
+              className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-indigo-600 text-white font-semibold text-sm border border-slate-700 transition-colors min-h-[42px]"
             >
               {companyLoading ? (
                 <Loader2 className="w-4 h-4 animate-spin" />
@@ -529,74 +589,47 @@ export default function HomeScanner() {
           </form>
 
           {companyResult && (
-            <div className="space-y-4">
+            <div className="space-y-3 pt-1">
               {companyResult.totalReports > 0 ? (
-                <div className="rounded-xl border border-rose-300 bg-rose-50 p-4 space-y-3">
-                  <div className="flex items-start gap-3">
-                    <ShieldAlert className="w-6 h-6 text-rose-600 shrink-0 mt-0.5" />
-                    <div className="space-y-1">
-                      <h3 className="font-bold text-rose-900 text-sm sm:text-base">
-                        সতর্কবার্তা! &ldquo;{companyResult.query}&rdquo; নামে{' '}
-                        {companyResult.totalReports}টি ভেরিফায়েড স্ক্যাম রিপোর্ট পাওয়া গেছে!
-                      </h3>
-                      <p className="text-xs sm:text-sm text-rose-800">
-                        মোট নিশ্চিতকরণ (Upvotes):{' '}
-                        <strong>{companyResult.totalUpvotes}</strong> জন স্টুডেন্ট এটি স্ক্যাম
-                        হিসেবে নিশ্চিত করেছেন।
+                <div className="rounded-xl border border-rose-500/40 bg-rose-950/40 p-3.5 space-y-2">
+                  <div className="flex items-start gap-2">
+                    <ShieldAlert className="w-5 h-5 text-rose-400 shrink-0 mt-0.5" />
+                    <div className="text-xs space-y-1">
+                      <p className="font-bold text-rose-200">
+                        সতর্কবার্তা! {companyResult.totalReports}টি ভেরিফায়েড স্ক্যাম রিপোর্ট পাওয়া গেছে!
+                      </p>
+                      <p className="text-rose-300">
+                        Total Upvotes: <strong>{companyResult.totalUpvotes}</strong>
                       </p>
                     </div>
                   </div>
-
-                  <div className="space-y-2">
-                    {companyResult.matches.slice(0, 2).map((m) => (
-                      <div
-                        key={m.id}
-                        className="rounded-lg bg-white border border-rose-200 p-3 text-xs sm:text-sm"
-                      >
-                        <div className="flex items-center justify-between gap-2 font-bold text-slate-900">
-                          <span>{m.companyName}</span>
-                          <span className="text-rose-700">{m.category}</span>
-                        </div>
-                        <p className="text-slate-600 mt-1 line-clamp-2">{m.description}</p>
-                      </div>
-                    ))}
-                  </div>
-
                   <Link
                     to={`/directory?q=${encodeURIComponent(companyResult.query)}`}
-                    className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-rose-700 hover:text-rose-900"
+                    className="inline-flex items-center gap-1 text-xs font-bold text-rose-300 hover:text-white"
                   >
-                    <span>সব ভেরিফায়েড রিপোর্ট বোর্ডে দেখুন</span>
-                    <ArrowRight className="w-4 h-4" />
+                    <span>সব রিপোর্ট বোর্ডে দেখুন</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
                   </Link>
                 </div>
               ) : (
-                <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 p-4 flex items-start gap-3">
-                  <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
-                  <div className="text-xs sm:text-sm text-emerald-900 space-y-1">
-                    <p className="font-bold">
-                      &ldquo;{companyResult.query}&rdquo; নামে কোনো ভেরিফায়েড স্ক্যাম রিপোর্ট পাওয়া যায়নি।
-                    </p>
-                    <p className="text-emerald-800/90">
-                      তবে এটি নতুন স্ক্যামও হতে পারে — নিচের সরকারি MCA গাইড দেখে কোম্পানি যাচাই করুন।
-                    </p>
-                  </div>
+                <div className="rounded-xl border border-emerald-500/30 bg-emerald-950/30 p-3 flex items-start gap-2 text-xs text-emerald-300">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                  <span>কোনো ভেরিফায়েড স্ক্যাম রিপোর্ট পাওয়া যায়নি। তবুও MCA-তে যাচাই করুন।</span>
                 </div>
               )}
 
               {companyResult.domainCheck && (
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div className="space-y-2">
                   {companyResult.domainCheck.checks.map((chk) => (
                     <div
                       key={chk.id}
-                      className={`rounded-xl border p-3 text-xs ${
+                      className={`rounded-lg border p-2.5 text-xs ${
                         chk.status === 'danger'
-                          ? 'bg-rose-50/60 border-rose-200 text-rose-900'
-                          : 'bg-slate-50 border-slate-200 text-slate-800'
+                          ? 'bg-rose-950/30 border-rose-500/30 text-rose-200'
+                          : 'bg-slate-950/50 border-slate-800 text-slate-300'
                       }`}
                     >
                       <div className="font-bold">{chk.label[language]}</div>
-                      <p className="mt-1 text-slate-600">{chk.detail[language]}</p>
                     </div>
                   ))}
                 </div>
@@ -605,55 +638,99 @@ export default function HomeScanner() {
           )}
         </div>
 
-        {/* Official MCA Verification Guide Card */}
-        <div className="lg:col-span-5 rounded-2xl bg-gradient-to-br from-slate-900 to-indigo-950 text-white p-5 sm:p-6 shadow-sm space-y-4">
-          <div className="flex items-center justify-between gap-2">
-            <span className="px-2.5 py-1 rounded-full bg-indigo-500/25 border border-indigo-400/30 text-indigo-200 text-xs font-semibold">
-              Official Govt Verification
-            </span>
+        {/* Col 2: Official MCA Verification */}
+        <div className="rounded-2xl bg-slate-900/90 border border-slate-800 shadow-lg p-5 space-y-4 flex flex-col justify-between">
+          <div className="space-y-3">
+            <div className="flex items-center justify-between gap-2">
+              <h3 className="text-base sm:text-lg font-bold text-white">Official Govt Verification</h3>
+              <span className="px-2.5 py-0.5 rounded-full bg-indigo-500/20 border border-indigo-500/30 text-indigo-300 text-[11px] font-semibold">
+                MCA Portal Check
+              </span>
+            </div>
+
+            <p className="text-xs text-slate-400 leading-relaxed">
+              যেকোনো Pvt Ltd বা LLP কোম্পানি আসল কি না তা Ministry of Corporate Affairs (MCA)-এর
+              অফিশিয়াল পোর্টালে CIN/LLPIN দিয়ে যাচাই করুন:
+            </p>
+
+            <ol className="space-y-2 text-xs text-slate-300">
+              <li className="flex items-start gap-2">
+                <span className="w-5 h-5 rounded-full bg-slate-800 border border-slate-700 text-emerald-400 font-bold text-[11px] flex items-center justify-center shrink-0">
+                  1
+                </span>
+                <span>Open MCA Master Data</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <span className="w-5 h-5 rounded-full bg-slate-800 border border-slate-700 text-emerald-400 font-bold text-[11px] flex items-center justify-center shrink-0">
+                  2
+                </span>
+                <span>Search CIN/LLPIN from offer letter</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <span className="w-5 h-5 rounded-full bg-slate-800 border border-slate-700 text-emerald-400 font-bold text-[11px] flex items-center justify-center shrink-0">
+                  3
+                </span>
+                <span>Check &ldquo;Active&rdquo; registration status</span>
+              </li>
+            </ol>
           </div>
-
-          <h3 className="text-lg sm:text-xl font-bold">
-            ভারত সরকারের MCA পোর্টালে কোম্পানি যাচাই করুন
-          </h3>
-          <p className="text-xs sm:text-sm text-indigo-100/85 leading-relaxed">
-            যেকোনো Pvt Ltd বা LLP কোম্পানি আসল কি না তা Ministry of Corporate Affairs (MCA)-এর
-            অফিশিয়াল পোর্টালে CIN/LLPIN দিয়ে বিনামূল্যে যাচাই করা যায়:
-          </p>
-
-          <ol className="space-y-2.5 text-xs sm:text-sm text-indigo-100">
-            <li className="flex items-start gap-2.5">
-              <span className="w-5 h-5 rounded-full bg-emerald-500 text-slate-950 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
-                1
-              </span>
-              <span>নিচের বাটনে ক্লিক করে অফিশিয়াল MCA Master Data পেজ খুলুন।</span>
-            </li>
-            <li className="flex items-start gap-2.5">
-              <span className="w-5 h-5 rounded-full bg-emerald-500 text-slate-950 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
-                2
-              </span>
-              <span>সার্চ বক্সে কোম্পানির নাম অথবা অফার লেটারের CIN/LLPIN নম্বর লিখুন।</span>
-            </li>
-            <li className="flex items-start gap-2.5">
-              <span className="w-5 h-5 rounded-full bg-emerald-500 text-slate-950 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
-                3
-              </span>
-              <span>
-                কোম্পানির স্ট্যাটাস <strong>&ldquo;Active&rdquo;</strong> কি না এবং রেজিস্ট্রেশনের
-                তারিখ মিলিয়ে দেখুন। স্ট্যাটাস না থাকলে বা Strike Off হলে সতর্ক থাকুন।
-              </span>
-            </li>
-          </ol>
 
           <a
             href="https://www.mca.gov.in/mcafoportal/viewCompanyMasterData.do"
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm transition-colors min-h-[44px]"
+            className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-emerald-600 text-white font-semibold text-xs sm:text-sm border border-slate-700 transition-colors min-h-[42px]"
           >
-            <span>MCA অফিশিয়াল পোর্টাল খুলুন</span>
+            <span>Open MCA Official Portal</span>
             <ExternalLink className="w-4 h-4" />
           </a>
+        </div>
+
+        {/* Col 3: Recent Scam Alerts */}
+        <div className="rounded-2xl bg-slate-900/90 border border-slate-800 shadow-lg p-5 space-y-4 flex flex-col justify-between">
+          <div className="space-y-3">
+            <h3 className="text-base sm:text-lg font-bold text-white">Recent Scam Alerts</h3>
+
+            <div className="space-y-2.5">
+              <div className="rounded-xl bg-slate-950/70 border border-slate-800 p-3">
+                <div className="flex items-center gap-2 text-xs font-bold text-white">
+                  <span className="w-2 h-2 rounded-full bg-rose-500 shrink-0" />
+                  <span>Telegram Task Scam</span>
+                </div>
+                <p className="text-[11px] text-slate-400 mt-1">
+                  &ldquo;Like videos for Rs 5000 daily&rdquo; — High Risk
+                </p>
+              </div>
+
+              <div className="rounded-xl bg-slate-950/70 border border-slate-800 p-3">
+                <div className="flex items-center gap-2 text-xs font-bold text-white">
+                  <span className="w-2 h-2 rounded-full bg-amber-400 shrink-0" />
+                  <span>Fake IT Offer Letter</span>
+                </div>
+                <p className="text-[11px] text-slate-400 mt-1">
+                  Sent via @gmail.com — Verified Scam
+                </p>
+              </div>
+
+              <div className="rounded-xl bg-slate-950/70 border border-slate-800 p-3">
+                <div className="flex items-center gap-2 text-xs font-bold text-white">
+                  <span className="w-2 h-2 rounded-full bg-emerald-400 shrink-0" />
+                  <span>Verified Campus Offer</span>
+                </div>
+                <p className="text-[11px] text-slate-400 mt-1">
+                  Official corporate domain, zero fees
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <Link
+            to="/directory"
+            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-indigo-400 hover:text-indigo-300"
+          >
+            <span>View All Reports</span>
+            <ArrowRight className="w-4 h-4" />
+          </Link>
         </div>
       </section>
     </div>

@@ -37,15 +37,15 @@ export default function Navbar() {
   ];
 
   const linkClass = ({ isActive }) =>
-    `flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm font-medium transition-colors min-h-[42px] ${
+    `flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm font-medium transition-all min-h-[42px] ${
       isActive
-        ? 'bg-indigo-600 text-white shadow-sm'
-        : 'text-indigo-100 hover:bg-indigo-900/70 hover:text-white'
+        ? 'bg-indigo-600 text-white shadow-sm shadow-indigo-500/30'
+        : 'text-slate-300 hover:bg-slate-800/80 hover:text-white'
     }`;
 
   return (
     <>
-      <header className="sticky top-0 z-40 bg-indigo-950 text-white border-b border-indigo-900/80 shadow-md">
+      <header className="sticky top-0 z-40 bg-[#0B1120]/90 backdrop-blur-md text-white border-b border-slate-800/80">
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
           <div className="flex items-center justify-between h-16">
             {/* Brand */}

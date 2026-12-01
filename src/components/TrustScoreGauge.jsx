@@ -30,28 +30,25 @@ export default function TrustScoreGauge({ score = 0, riskLevel = 'HIGH', riskBad
   const theme =
     riskLevel === 'LOW'
       ? {
-          stroke: '#059669',
-          track: '#d1fae5',
-          badgeBg: 'bg-emerald-100 text-emerald-800 border-emerald-200',
-          panelBg: 'bg-emerald-50/70 border-emerald-200',
-          textColor: 'text-emerald-700',
+          stroke: '#10b981',
+          track: '#064e3b',
+          panelBg: 'bg-emerald-950/40 border-emerald-500/30',
+          textColor: 'text-emerald-400',
           Icon: ShieldCheck,
         }
       : riskLevel === 'MEDIUM'
       ? {
-          stroke: '#d97706',
-          track: '#fef3c7',
-          badgeBg: 'bg-amber-100 text-amber-900 border-amber-200',
-          panelBg: 'bg-amber-50/70 border-amber-200',
-          textColor: 'text-amber-700',
+          stroke: '#f59e0b',
+          track: '#78350f',
+          panelBg: 'bg-amber-950/40 border-amber-500/30',
+          textColor: 'text-amber-400',
           Icon: AlertTriangle,
         }
       : {
-          stroke: '#dc2626',
-          track: '#fee2e2',
-          badgeBg: 'bg-rose-100 text-rose-800 border-rose-200',
-          panelBg: 'bg-rose-50/70 border-rose-200',
-          textColor: 'text-rose-700',
+          stroke: '#f43f5e',
+          track: '#881337',
+          panelBg: 'bg-rose-950/40 border-rose-500/30',
+          textColor: 'text-rose-400',
           Icon: ShieldAlert,
         };
 
@@ -90,7 +87,7 @@ export default function TrustScoreGauge({ score = 0, riskLevel = 'HIGH', riskBad
             <span className={`text-3xl font-extrabold tracking-tight ${theme.textColor}`}>
               {displayScore}
             </span>
-            <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+            <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
               Trust / 100
             </span>
           </div>
@@ -98,16 +95,16 @@ export default function TrustScoreGauge({ score = 0, riskLevel = 'HIGH', riskBad
 
         {/* Verdict Details */}
         <div className="flex-1 text-center sm:text-left space-y-2.5">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs sm:text-sm font-bold border shadow-sm bg-white/80">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs sm:text-sm font-bold border border-slate-700/80 bg-slate-900/90">
             <StatusIcon className={`w-4 h-4 ${theme.textColor}`} />
             <span className={theme.textColor}>{badgeText}</span>
           </div>
 
-          <h3 className="text-lg font-bold text-slate-900">
+          <h3 className="text-lg font-bold text-white">
             {language === 'bn' ? 'স্ক্যাম রিস্ক বিশ্লেষণ ফলাফল' : 'Scam Risk Analysis Verdict'}
           </h3>
 
-          <p className="text-sm text-slate-700 leading-relaxed">{summaryText}</p>
+          <p className="text-sm text-slate-300 leading-relaxed">{summaryText}</p>
         </div>
       </div>
     </div>
