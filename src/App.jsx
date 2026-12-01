@@ -43,7 +43,7 @@ export default function App() {
           />
           <div className="h-dvh flex flex-col overflow-hidden bg-slate-50 text-slate-900 dark:bg-[#0B1120] dark:text-slate-100 transition-colors duration-300">
             <Navbar />
-            <main className="flex-1 overflow-y-auto overscroll-contain">
+            <main className="flex-1 overflow-y-auto overflow-x-hidden overscroll-contain no-scrollbar">
               <AnimatedRoutes />
             </main>
             <DisclaimerBanner variant="footer" />
