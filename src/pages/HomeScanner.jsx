@@ -7,7 +7,6 @@ import {
   Search,
   Link2,
   FileText,
-  Languages,
   AlertTriangle,
   CheckCircle2,
   ExternalLink,
@@ -20,6 +19,7 @@ import {
   TrendingUp,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { usePreferences } from '../context/PreferencesContext';
 import {
   SAMPLE_TESTS,
   analyzeScamText,
@@ -36,11 +36,11 @@ import DisclaimerBanner from '../components/DisclaimerBanner';
 export default function HomeScanner() {
   const navigate = useNavigate();
   const { user } = useAuth();
+  const { language } = usePreferences();
 
   // Feature 1 state
   const [activeTab, setActiveTab] = useState('message'); // 'message' | 'url'
   const [inputText, setInputText] = useState('');
-  const [language, setLanguage] = useState('bn'); // 'bn' | 'en'
   const [scanResult, setScanResult] = useState(null);
   const [aiResult, setAiResult] = useState(null);
   const [aiLoading, setAiLoading] = useState(false);
@@ -151,22 +151,6 @@ export default function HomeScanner() {
     runScan(sample.text, sample.inputType);
   };
 
-  const handleLanguageToggle = async (nextLang) => {
-    setLanguage(nextLang);
-    if (scanResult && isGeminiConfigured()) {
-      setAiLoading(true);
-      const aiData = await getAiScamExplanation({
-        text: scanResult.scannedText,
-        ruleResult: scanResult,
-        language: nextLang,
-      });
-      setAiLoading(false);
-      if (aiData?.available) {
-        setAiResult(aiData);
-      }
-    }
-  };
-
   const handleReportFromScan = () => {
     if (!scanResult) return;
     const meta = scanResult.extractedMeta || {};
@@ -246,51 +230,22 @@ export default function HomeScanner() {
       {/* Main Grid: Scanner (8 cols) + Live Stats Sidebar (4 cols) */}
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* FEATURE 1: Message, Link & Offer Letter Scanner */}
-        <div className="lg:col-span-8 rounded-2xl bg-slate-900/90 border border-slate-800 shadow-xl p-5 sm:p-6 space-y-5">
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-slate-800 pb-4">
-            <div>
-              <h2 className="text-lg sm:text-xl font-bold text-white flex items-center gap-2">
-                <Search className="w-5 h-5 text-indigo-400" />
-                <span>
-                  {language === 'bn'
-                    ? 'মেসেজ, লিংক ও অফার লেটার স্ক্যানার'
-                    : 'Message, Link & Offer Letter Scanner'}
-                </span>
-              </h2>
-              <p className="text-xs sm:text-sm text-slate-400 mt-1">
+        <div className="lg:col-span-8 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 shadow-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-indigo-500/15 hover:border-indigo-500/50 p-5 sm:p-6 space-y-5">
+          <div className="border-b border-slate-200 dark:border-slate-800 pb-4">
+            <h2 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
+              <Search className="w-5 h-5 text-indigo-500 dark:text-indigo-400" />
+              <span>
                 {language === 'bn'
-                  ? 'বিল্ট-ইন জাভাস্ক্রিপ্ট রুল ইঞ্জিন দিয়ে তাৎক্ষণিক বিশ্লেষণ'
-                  : 'Instant analysis powered by Rule Engine'}
-                {isGeminiConfigured() ? ' + Gemini AI Insights' : ''}
-              </p>
-            </div>
-
-            {/* Language Toggle */}
-            <div className="inline-flex items-center gap-1 bg-slate-950 p-1 rounded-xl border border-slate-800 self-start">
-              <Languages className="w-4 h-4 text-slate-400 ml-2" />
-              <button
-                type="button"
-                onClick={() => handleLanguageToggle('en')}
-                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors ${
-                  language === 'en'
-                    ? 'bg-indigo-600 text-white shadow-sm'
-                    : 'text-slate-400 hover:text-white'
-                }`}
-              >
-                English
-              </button>
-              <button
-                type="button"
-                onClick={() => handleLanguageToggle('bn')}
-                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors ${
-                  language === 'bn'
-                    ? 'bg-indigo-600 text-white shadow-sm'
-                    : 'text-slate-400 hover:text-white'
-                }`}
-              >
-                বাংলা
-              </button>
-            </div>
+                  ? 'মেসেজ, লিংক ও অফার লেটার স্ক্যানার'
+                  : 'Message, Link & Offer Letter Scanner'}
+              </span>
+            </h2>
+            <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
+              {language === 'bn'
+                ? 'বিল্ট-ইন জাভাস্ক্রিপ্ট রুল ইঞ্জিন দিয়ে তাৎক্ষণিক বিশ্লেষণ'
+                : 'Instant analysis powered by Rule Engine'}
+              {isGeminiConfigured() ? ' + Gemini AI Insights' : ''}
+            </p>
           </div>
 
           {/* Input Tabs */}
@@ -626,7 +581,7 @@ export default function HomeScanner() {
       {/* Bottom 3-Column Feature Cards */}
       <section className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
         {/* Col 1: Company & Domain Quick-Check */}
-        <div className="rounded-2xl bg-slate-900/90 border border-slate-800 shadow-lg p-5 space-y-4 flex flex-col">
+        <div className="rounded-2xl bg-slate-900/90 backdrop-blur-md border border-slate-800/90 shadow-2xl shadow-black/40 transition-all duration-300 hover:-translate-y-1.5 hover:scale-[1.01] hover:shadow-indigo-500/15 hover:border-indigo-500/50 p-5 space-y-4 flex flex-col">
           <div>
             <h2 className="text-base sm:text-lg font-bold text-white flex items-center gap-2">
               <Building2 className="w-5 h-5 text-indigo-400 shrink-0" />
@@ -710,7 +665,7 @@ export default function HomeScanner() {
         </div>
 
         {/* Col 2: Official MCA Verification */}
-        <div className="rounded-2xl bg-slate-900/90 border border-slate-800 shadow-lg p-5 space-y-4 flex flex-col justify-between">
+        <div className="rounded-2xl bg-slate-900/90 backdrop-blur-md border border-slate-800/90 shadow-2xl shadow-black/40 transition-all duration-300 hover:-translate-y-1.5 hover:scale-[1.01] hover:shadow-indigo-500/15 hover:border-indigo-500/50 p-5 space-y-4 flex flex-col justify-between">
           <div className="space-y-3">
             <div className="flex items-center justify-between gap-2">
               <h3 className="text-base sm:text-lg font-bold text-white">Official Govt Verification</h3>

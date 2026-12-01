@@ -30,7 +30,7 @@ export default function ReportCard({ report, currentUserId, onUpvote, upvotingId
     CATEGORY_COLORS[report.category] || 'bg-slate-800 text-slate-300 border-slate-700';
 
   return (
-    <article className="rounded-2xl border border-slate-800 bg-slate-900/90 p-5 shadow-lg hover:border-slate-700 transition-all flex flex-col justify-between gap-4">
+    <article className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/90 p-5 shadow-lg transition-all duration-300 hover:-translate-y-1.5 hover:scale-[1.01] hover:shadow-2xl hover:shadow-indigo-500/15 hover:border-indigo-500/50 flex flex-col justify-between gap-4">
       <div className="space-y-3">
         {/* Header Row */}
         <div className="flex flex-wrap items-start justify-between gap-2">

@@ -293,7 +293,7 @@ export default function AdminDashboard() {
           {filteredReports.map((report) => (
             <div
               key={report.id}
-              className="rounded-2xl bg-slate-900/90 border border-slate-800 shadow-lg p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4"
+              className="rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 shadow-lg transition-all duration-300 hover:-translate-y-1 hover:scale-[1.005] hover:shadow-2xl hover:shadow-indigo-500/15 hover:border-indigo-500/50 p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4"
             >
               <div className="space-y-2 flex-1">
                 <div className="flex flex-wrap items-center gap-2">
