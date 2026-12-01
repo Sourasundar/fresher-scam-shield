@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import toast from 'react-hot-toast';
 import {
@@ -26,8 +26,8 @@ import {
   analyzeDomainOrUrl,
   buildHighlightedSegments,
 } from '../utils/scamEngine';
-import { searchCompanyReports } from '../services/reportService';
-import { logScanResult } from '../services/scanService';
+import { getVerifiedReports, searchCompanyReports } from '../services/reportService';
+import { getScanStats, logScanResult } from '../services/scanService';
 import { getAiScamExplanation, isGeminiConfigured } from '../services/aiService';
 import TrustScoreGauge from '../components/TrustScoreGauge';
 import RedFlagList from '../components/RedFlagList';
@@ -49,6 +49,49 @@ export default function HomeScanner() {
   const [companyQuery, setCompanyQuery] = useState('');
   const [companyLoading, setCompanyLoading] = useState(false);
   const [companyResult, setCompanyResult] = useState(null);
+
+  // Dynamic Live Radar & Recent Alerts state
+  const [liveStats, setLiveStats] = useState({
+    totalScans: 0,
+    highRiskScans: 0,
+    verifiedReports: 0,
+    totalConfirmations: 0,
+    recentScores: [35, 60, 25, 80, 15],
+  });
+  const [recentAlerts, setRecentAlerts] = useState([]);
+  const [radarLoading, setRadarLoading] = useState(true);
+
+  useEffect(() => {
+    let active = true;
+    Promise.all([getVerifiedReports(), getScanStats().catch(() => ({ totalScans: 0, highRiskScans: 0, recentScans: [] }))])
+      .then(([verifiedList, scanData]) => {
+        if (!active) return;
+        const totalConfirmations = verifiedList.reduce(
+          (sum, item) => sum + (Number(item.upvotes) || 0),
+          0
+        );
+        const scores = (scanData.recentScans || [])
+          .slice(0, 6)
+          .map((s) => Math.max(12, Number(s.trustScore) || 20))
+          .reverse();
+
+        setLiveStats({
+          totalScans: scanData.totalScans || 0,
+          highRiskScans: scanData.highRiskScans || 0,
+          verifiedReports: verifiedList.length,
+          totalConfirmations,
+          recentScores: scores.length > 0 ? scores : [20, 50, 15, 85, 10],
+        });
+        setRecentAlerts(verifiedList.slice(0, 3));
+      })
+      .finally(() => {
+        if (active) setRadarLoading(false);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const runScan = async (textToScan = inputText, mode = activeTab) => {
     const trimmed = textToScan.trim();
@@ -92,6 +135,14 @@ export default function HomeScanner() {
       usedAi,
       userUid: user?.uid || null,
     });
+
+    // Update live stats & dynamic chart immediately
+    setLiveStats((prev) => ({
+      ...prev,
+      totalScans: prev.totalScans + 1,
+      highRiskScans: prev.highRiskScans + (result.riskLevel === 'HIGH' ? 1 : 0),
+      recentScores: [...prev.recentScores.slice(-5), Math.max(12, result.score)],
+    }));
   };
 
   const handleSampleClick = (sample) => {
@@ -502,8 +553,8 @@ export default function HomeScanner() {
           )}
         </div>
 
-        {/* Right Sidebar: Immediate Live Stats */}
-        <aside className="lg:col-span-4 rounded-2xl bg-slate-900/90 border border-slate-800 shadow-xl p-5 space-y-4">
+        {/* Right Sidebar: Dynamic Immediate Live Stats */}
+        <aside className="lg:col-span-4 rounded-2xl bg-slate-900/90 backdrop-blur-md border border-slate-800/90 shadow-2xl shadow-black/40 hover:-translate-y-0.5 transition-all duration-300 p-5 space-y-4">
           <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-rose-500/15 border border-rose-500/30 text-rose-300 text-xs font-semibold">
             <span className="w-2 h-2 rounded-full bg-rose-400 animate-pulse" />
             <span>Live Scam Radar</span>
@@ -513,40 +564,60 @@ export default function HomeScanner() {
 
           <div className="grid grid-cols-2 gap-3">
             <div className="rounded-xl bg-slate-950/70 border border-slate-800 p-3.5">
-              <div className="text-xl font-extrabold text-white">11,540+</div>
-              <div className="text-xs text-slate-400 mt-0.5">Analyzed Scams</div>
+              <div className="text-xl font-extrabold text-white">
+                {radarLoading ? '...' : liveStats.totalScans}
+              </div>
+              <div className="text-xs text-slate-400 mt-0.5">Total Scans</div>
             </div>
             <div className="rounded-xl bg-slate-950/70 border border-slate-800 p-3.5">
-              <div className="text-xl font-extrabold text-white">1,280+</div>
-              <div className="text-xs text-slate-400 mt-0.5">Blocked Fraudsters</div>
+              <div className="text-xl font-extrabold text-rose-400">
+                {radarLoading ? '...' : liveStats.highRiskScans}
+              </div>
+              <div className="text-xs text-slate-400 mt-0.5">High Risk Flagged</div>
             </div>
             <div className="rounded-xl bg-slate-950/70 border border-slate-800 p-3.5">
-              <div className="text-xl font-extrabold text-emerald-400">94%</div>
-              <div className="text-xs text-slate-400 mt-0.5">Accuracy Rate</div>
+              <div className="text-xl font-extrabold text-emerald-400">
+                {radarLoading ? '...' : liveStats.verifiedReports}
+              </div>
+              <div className="text-xs text-slate-400 mt-0.5">Verified Scams</div>
             </div>
             <div className="rounded-xl bg-slate-950/70 border border-slate-800 p-3.5">
-              <div className="text-xl font-extrabold text-amber-400">482</div>
-              <div className="text-xs text-slate-400 mt-0.5">Reported Today</div>
+              <div className="text-xl font-extrabold text-amber-400">
+                {radarLoading ? '...' : liveStats.totalConfirmations}
+              </div>
+              <div className="text-xs text-slate-400 mt-0.5">Student Upvotes</div>
             </div>
           </div>
 
           <div className="grid grid-cols-2 gap-3 pt-1">
             <div className="rounded-xl bg-slate-950/70 border border-slate-800 p-3 flex flex-col justify-between">
-              <TrendingUp className="w-5 h-5 text-indigo-400 mb-2" />
-              <div className="h-8 flex items-end gap-1">
-                <span className="w-2 h-3 bg-indigo-500/40 rounded-sm" />
-                <span className="w-2 h-5 bg-indigo-500/60 rounded-sm" />
-                <span className="w-2 h-4 bg-indigo-500/50 rounded-sm" />
-                <span className="w-2 h-7 bg-cyan-400/80 rounded-sm" />
-                <span className="w-2 h-8 bg-emerald-400 rounded-sm" />
+              <div className="flex items-center justify-between mb-2">
+                <TrendingUp className="w-4 h-4 text-indigo-400" />
+                <span className="text-[10px] text-slate-400 font-semibold">Recent Scores</span>
+              </div>
+              <div className="h-9 flex items-end gap-1.5">
+                {liveStats.recentScores.map((val, idx) => (
+                  <span
+                    key={idx}
+                    title={`Trust Score: ${val}`}
+                    style={{ height: `${Math.max(20, val)}%` }}
+                    className={`flex-1 rounded-sm transition-all duration-300 ${
+                      val <= 39
+                        ? 'bg-rose-500/80'
+                        : val <= 69
+                        ? 'bg-amber-400/80'
+                        : 'bg-emerald-400/90'
+                    }`}
+                  />
+                ))}
               </div>
             </div>
             <div className="rounded-xl bg-emerald-950/40 border border-emerald-500/30 p-3 flex flex-col justify-center">
               <div className="flex items-center gap-1 text-emerald-300 text-xs font-bold">
-                <CheckCircle2 className="w-3.5 h-3.5" />
+                <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
                 <span>Verified Radar</span>
               </div>
-              <p className="text-[11px] text-slate-300 mt-1">Community Trust Score</p>
+              <p className="text-[11px] text-slate-300 mt-1">Real-Time Community Data</p>
             </div>
           </div>
         </aside>
@@ -686,42 +757,41 @@ export default function HomeScanner() {
           </a>
         </div>
 
-        {/* Col 3: Recent Scam Alerts */}
-        <div className="rounded-2xl bg-slate-900/90 border border-slate-800 shadow-lg p-5 space-y-4 flex flex-col justify-between">
+        {/* Col 3: Dynamic Recent Scam Alerts */}
+        <div className="rounded-2xl bg-slate-900/90 backdrop-blur-md border border-slate-800/90 shadow-2xl shadow-black/40 hover:-translate-y-0.5 transition-all duration-300 p-5 space-y-4 flex flex-col justify-between">
           <div className="space-y-3">
             <h3 className="text-base sm:text-lg font-bold text-white">Recent Scam Alerts</h3>
 
-            <div className="space-y-2.5">
-              <div className="rounded-xl bg-slate-950/70 border border-slate-800 p-3">
-                <div className="flex items-center gap-2 text-xs font-bold text-white">
-                  <span className="w-2 h-2 rounded-full bg-rose-500 shrink-0" />
-                  <span>Telegram Task Scam</span>
-                </div>
-                <p className="text-[11px] text-slate-400 mt-1">
-                  &ldquo;Like videos for Rs 5000 daily&rdquo; — High Risk
-                </p>
+            {radarLoading ? (
+              <div className="flex items-center justify-center py-8 text-slate-400 text-xs gap-2">
+                <Loader2 className="w-4 h-4 animate-spin text-indigo-400" />
+                <span>Loading alerts...</span>
               </div>
-
-              <div className="rounded-xl bg-slate-950/70 border border-slate-800 p-3">
-                <div className="flex items-center gap-2 text-xs font-bold text-white">
-                  <span className="w-2 h-2 rounded-full bg-amber-400 shrink-0" />
-                  <span>Fake IT Offer Letter</span>
-                </div>
-                <p className="text-[11px] text-slate-400 mt-1">
-                  Sent via @gmail.com — Verified Scam
-                </p>
+            ) : recentAlerts.length === 0 ? (
+              <p className="text-xs text-slate-400 py-4">No verified alerts yet.</p>
+            ) : (
+              <div className="space-y-2.5">
+                {recentAlerts.map((alert) => (
+                  <div
+                    key={alert.id}
+                    className="rounded-xl bg-slate-950/70 border border-slate-800 p-3 hover:border-slate-700 transition-colors"
+                  >
+                    <div className="flex items-center justify-between gap-2 text-xs font-bold text-white">
+                      <div className="flex items-center gap-2 min-w-0">
+                        <span className="w-2 h-2 rounded-full bg-rose-500 shrink-0" />
+                        <span className="truncate">{alert.companyName}</span>
+                      </div>
+                      {Number(alert.amountDemanded) > 0 && (
+                        <span className="text-rose-400 shrink-0">₹{alert.amountDemanded}</span>
+                      )}
+                    </div>
+                    <p className="text-[11px] text-slate-400 mt-1 truncate">
+                      {alert.category} • {alert.upvotes || 0} upvotes
+                    </p>
+                  </div>
+                ))}
               </div>
-
-              <div className="rounded-xl bg-slate-950/70 border border-slate-800 p-3">
-                <div className="flex items-center gap-2 text-xs font-bold text-white">
-                  <span className="w-2 h-2 rounded-full bg-emerald-400 shrink-0" />
-                  <span>Verified Campus Offer</span>
-                </div>
-                <p className="text-[11px] text-slate-400 mt-1">
-                  Official corporate domain, zero fees
-                </p>
-              </div>
-            </div>
+            )}
           </div>
 
           <Link
