@@ -17,6 +17,7 @@ import {
   ShieldAlert,
   Zap,
   TrendingUp,
+  Share2,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { usePreferences } from '../context/PreferencesContext';
@@ -493,14 +494,27 @@ export default function HomeScanner() {
                       : 'Auto-fill your scanned details and submit a verified community warning.'}
                   </p>
                 </div>
-                <button
-                  type="button"
-                  onClick={handleReportFromScan}
-                  className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-sm shadow-sm transition-colors shrink-0 min-h-[44px]"
-                >
-                  <Flag className="w-4 h-4" />
-                  <span>কমিউনিটিতে এই স্ক্যামটি রিপোর্ট করুন</span>
-                </button>
+                <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+                  <a
+                    href={`https://wa.me/?text=${encodeURIComponent(
+                      `⚠️ *Fresher Scam Shield Alert*\nTrust Score: ${scanResult.score}/100 (${scanResult.riskLevel} RISK)\nFlags: ${scanResult.matchedFlags.map((f) => f.title.en).join(', ') || 'Suspicious pattern'}\nAlways verify before paying any fee!`
+                    )}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm shadow-sm transition-colors min-h-[44px]"
+                  >
+                    <Share2 className="w-4 h-4" />
+                    <span>{language === 'bn' ? 'WhatsApp-এ সতর্কতা শেয়ার করুন' : 'Share on WhatsApp'}</span>
+                  </a>
+                  <button
+                    type="button"
+                    onClick={handleReportFromScan}
+                    className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-sm shadow-sm transition-colors min-h-[44px]"
+                  >
+                    <Flag className="w-4 h-4" />
+                    <span>কমিউনিটিতে এই স্ক্যামটি রিপোর্ট করুন</span>
+                  </button>
+                </div>
               </div>
 
               <DisclaimerBanner />

@@ -15,7 +15,7 @@ import {
   ShieldAlert,
   Sun,
   Moon,
-  Languages,
+  FileCheck2,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { usePreferences } from '../context/PreferencesContext';
@@ -38,6 +38,7 @@ export default function Navbar() {
     { to: '/', label: 'Home Scanner', icon: Search },
     { to: '/directory', label: 'Scam Board', icon: Database },
     { to: '/report', label: 'Report Scam', icon: Flag },
+    ...(user ? [{ to: '/my-reports', label: 'My Reports', icon: FileCheck2 }] : []),
     { to: '/admin', label: 'Admin', icon: Lock },
   ];
 

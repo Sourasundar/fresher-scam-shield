@@ -8,6 +8,7 @@ import DisclaimerBanner from './components/DisclaimerBanner';
 import HomeScanner from './pages/HomeScanner';
 import ScamDirectory from './pages/ScamDirectory';
 import SubmitReport from './pages/SubmitReport';
+import MyReports from './pages/MyReports';
 import AdminDashboard from './pages/AdminDashboard';
 
 function AppShell() {
@@ -45,6 +46,7 @@ function AppShell() {
             <Route path="/" element={<HomeScanner />} />
             <Route path="/directory" element={<ScamDirectory />} />
             <Route path="/report" element={<SubmitReport />} />
+            <Route path="/my-reports" element={<MyReports />} />
             <Route path="/admin" element={<AdminDashboard />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>

@@ -196,6 +196,24 @@ export async function upvoteReport(reportId, userUid) {
 }
 
 /**
+ * Fetches reports submitted by a specific authenticated user (for /my-reports).
+ */
+export async function getUserReports(userUid) {
+  if (!userUid) return [];
+
+  if (isLiveFirebaseReady && db) {
+    const q = query(collection(db, COLLECTION_NAME), where('reporterUid', '==', userUid));
+    const snapshot = await getDocs(q);
+    const docs = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
+    return sortByNewest(docs);
+  }
+
+  return sortByNewest(
+    getDemoReportsFromStorage().filter((r) => r.reporterUid === userUid)
+  );
+}
+
+/**
  * Admin: Fetches all reports across pending, verified, and rejected statuses.
  */
 export async function getAdminReports() {
