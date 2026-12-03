@@ -39,7 +39,7 @@ export default function Navbar() {
     { to: '/directory', label: 'Scam Board', icon: Database },
     { to: '/report', label: 'Report Scam', icon: Flag },
     ...(user ? [{ to: '/my-reports', label: 'My Reports', icon: FileCheck2 }] : []),
-    { to: '/admin', label: 'Admin', icon: Lock },
+    ...(isAdmin ? [{ to: '/admin', label: 'Admin', icon: Lock }] : []),
   ];
 
   const linkClass = ({ isActive }) =>

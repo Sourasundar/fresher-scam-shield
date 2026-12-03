@@ -172,6 +172,38 @@ export default function ScamDirectory() {
         </div>
       </div>
 
+      {/* Trusted Legit Portals Whitelist */}
+      <div className="rounded-2xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-500/30 p-4 sm:p-5">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 className="text-sm sm:text-base font-bold text-emerald-900 dark:text-emerald-300 flex items-center gap-2">
+              <ShieldCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+              <span>নিরাপদ ও ভেরিফায়েড পোর্টাল (Trusted Portals)</span>
+            </h2>
+            <p className="text-xs text-emerald-800/80 dark:text-slate-300 mt-0.5">
+              ইন্টার্নশিপ বা চাকরির জন্য সবসময় সরকারি ও ভেরিফায়েড প্ল্যাটফর্ম ব্যবহার করুন:
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {[
+              { name: 'AICTE Internship', url: 'https://internship.aicte-india.org/' },
+              { name: 'NAPS India', url: 'https://www.apprenticeshipindia.gov.in/' },
+              { name: 'Internshala', url: 'https://internshala.com/' },
+            ].map((portal) => (
+              <a
+                key={portal.name}
+                href={portal.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-500/30 text-xs font-semibold text-emerald-800 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-900/40 transition-colors"
+              >
+                {portal.name} ↗
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+
       {/* Results Area */}
       {loading ? (
         <div className="rounded-2xl bg-slate-900/90 border border-slate-800 p-12 flex flex-col items-center justify-center gap-3 text-slate-400">

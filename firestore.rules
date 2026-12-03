@@ -7,12 +7,11 @@ service cloud.firestore {
       return request.auth != null;
     }
 
-    // IMPORTANT: Replace this email with your actual VITE_ADMIN_EMAIL before running:
-    // firebase deploy --only firestore:rules
+    // IMPORTANT: Replace this email in Firebase Console Rules with your actual VITE_ADMIN_EMAIL
     function isAdmin() {
       return isSignedIn()
         && request.auth.token.email_verified == true
-        && request.auth.token.email == 'sourasundarsaha2005@gmail.com';
+        && request.auth.token.email == 'YOUR_ADMIN_EMAIL@gmail.com';
     }
 
     // Flat Collection 1: scam_reports

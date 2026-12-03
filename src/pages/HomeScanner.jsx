@@ -18,6 +18,7 @@ import {
   Zap,
   TrendingUp,
   Share2,
+  ImagePlus,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { usePreferences } from '../context/PreferencesContext';
@@ -45,6 +46,7 @@ export default function HomeScanner() {
   const [scanResult, setScanResult] = useState(null);
   const [aiResult, setAiResult] = useState(null);
   const [aiLoading, setAiLoading] = useState(false);
+  const [ocrLoading, setOcrLoading] = useState(false);
 
   // Feature 2 state (Company & Domain Quick-Check)
   const [companyQuery, setCompanyQuery] = useState('');
@@ -150,6 +152,40 @@ export default function HomeScanner() {
     setActiveTab(sample.inputType);
     setInputText(sample.text);
     runScan(sample.text, sample.inputType);
+  };
+
+  const handleScreenshotUpload = async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setOcrLoading(true);
+    try {
+      const { createWorker } = await import('tesseract.js');
+      const worker = await createWorker('eng');
+      const {
+        data: { text },
+      } = await worker.recognize(file);
+      await worker.terminate();
+
+      const cleaned = (text || '').trim();
+      if (!cleaned) {
+        toast.error(
+          language === 'bn'
+            ? 'ছবি থেকে কোনো লেখা পড়া যায়নি। পরিষ্কার স্ক্রিনশট দিন।'
+            : 'Could not read text from image. Please try a clearer screenshot.'
+        );
+        return;
+      }
+
+      setActiveTab('message');
+      setInputText(cleaned);
+      toast.success(language === 'bn' ? 'স্ক্রিনশট থেকে টেক্সট স্ক্যান হয়েছে!' : 'Text extracted from screenshot!');
+      runScan(cleaned, 'message');
+    } catch {
+      toast.error(language === 'bn' ? 'স্ক্রিনশট স্ক্যান করা যায়নি।' : 'Failed to scan screenshot.');
+    } finally {
+      setOcrLoading(false);
+      e.target.value = '';
+    }
   };
 
   const handleReportFromScan = () => {
@@ -276,6 +312,36 @@ export default function HomeScanner() {
               <Link2 className="w-4 h-4 shrink-0" />
               <span>URL / ইমেইল চেক করুন</span>
             </button>
+
+            <label
+              className={`w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold border cursor-pointer transition-all min-h-[44px] ${
+                ocrLoading
+                  ? 'bg-amber-500/20 border-amber-500/40 text-amber-700 dark:text-amber-300'
+                  : 'bg-slate-100 dark:bg-slate-950/60 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800'
+              }`}
+            >
+              {ocrLoading ? (
+                <Loader2 className="w-4 h-4 animate-spin shrink-0" />
+              ) : (
+                <ImagePlus className="w-4 h-4 shrink-0" />
+              )}
+              <span>
+                {ocrLoading
+                  ? language === 'bn'
+                    ? 'স্ক্রিনশট পড়া হচ্ছে...'
+                    : 'Reading Screenshot...'
+                  : language === 'bn'
+                  ? 'স্ক্রিনশট আপলোড (OCR)'
+                  : 'Upload Screenshot (OCR)'}
+              </span>
+              <input
+                type="file"
+                accept="image/*"
+                disabled={ocrLoading}
+                onChange={handleScreenshotUpload}
+                className="hidden"
+              />
+            </label>
           </div>
 
           {/* One-Click Demo Sample Buttons */}
@@ -504,7 +570,18 @@ export default function HomeScanner() {
                     className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm shadow-sm transition-colors min-h-[44px]"
                   >
                     <Share2 className="w-4 h-4" />
-                    <span>{language === 'bn' ? 'WhatsApp-এ সতর্কতা শেয়ার করুন' : 'Share on WhatsApp'}</span>
+                    <span>{language === 'bn' ? 'WhatsApp শেয়ার' : 'WhatsApp'}</span>
+                  </a>
+                  <a
+                    href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(
+                      window.location.origin
+                    )}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-bold text-sm shadow-sm transition-colors min-h-[44px]"
+                  >
+                    <Share2 className="w-4 h-4" />
+                    <span>LinkedIn</span>
                   </a>
                   <button
                     type="button"
