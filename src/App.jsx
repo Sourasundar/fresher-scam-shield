@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { Toaster } from 'react-hot-toast';
-import { AuthProvider } from './context/AuthContext';
+import { AuthProvider, useAuth } from './context/AuthContext';
 import { PreferencesProvider } from './context/PreferencesContext';
 import Navbar from './components/Navbar';
 import DisclaimerBanner from './components/DisclaimerBanner';
+import LandingPage from './pages/LandingPage';
 import HomeScanner from './pages/HomeScanner';
 import ScamDirectory from './pages/ScamDirectory';
 import SubmitReport from './pages/SubmitReport';
@@ -13,6 +14,7 @@ import AdminDashboard from './pages/AdminDashboard';
 
 function AppShell() {
   const location = useLocation();
+  const { user } = useAuth();
   const mainRef = useRef(null);
   const [showFooter, setShowFooter] = useState(false);
 
@@ -43,7 +45,8 @@ function AppShell() {
       >
         <div key={location.pathname} className="animate-page-slide">
           <Routes location={location}>
-            <Route path="/" element={<HomeScanner />} />
+            <Route path="/" element={user ? <HomeScanner /> : <LandingPage />} />
+            <Route path="/scanner" element={<HomeScanner />} />
             <Route path="/directory" element={<ScamDirectory />} />
             <Route path="/report" element={<SubmitReport />} />
             <Route path="/my-reports" element={<MyReports />} />

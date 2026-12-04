@@ -35,7 +35,7 @@ export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const navItems = [
-    { to: '/', label: 'Home Scanner', icon: Search },
+    { to: user ? '/' : '/scanner', label: 'Home Scanner', icon: Search },
     { to: '/directory', label: 'Scam Board', icon: Database },
     { to: '/report', label: 'Report Scam', icon: Flag },
     ...(user ? [{ to: '/my-reports', label: 'My Reports', icon: FileCheck2 }] : []),
