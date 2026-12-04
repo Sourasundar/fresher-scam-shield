@@ -8,9 +8,9 @@ const THEME_KEY = 'fss_theme_v1';
 export function PreferencesProvider({ children }) {
   const [language, setLanguage] = useState(() => {
     try {
-      return localStorage.getItem(LANG_KEY) || 'bn';
+      return localStorage.getItem(LANG_KEY) || 'en';
     } catch {
-      return 'bn';
+      return 'en';
     }
   });
 
