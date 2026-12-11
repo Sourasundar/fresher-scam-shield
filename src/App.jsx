@@ -37,12 +37,17 @@ function AppShell() {
   }, [location.pathname]);
 
   return (
-    <div className="h-dvh flex flex-col overflow-hidden bg-slate-50 text-slate-900 dark:bg-[#0B1120] dark:text-slate-100 transition-colors duration-300">
+    <div className="relative h-dvh flex flex-col overflow-hidden bg-slate-50 text-slate-900 dark:bg-[#0B1120] dark:text-slate-100 transition-colors duration-300">
+      {/* Ambient Spatial Depth Glow */}
+      <div className="pointer-events-none fixed inset-0 overflow-hidden z-0">
+        <div className="absolute -top-32 -left-24 w-96 h-96 rounded-full bg-indigo-500/10 dark:bg-indigo-600/15 blur-3xl" />
+        <div className="absolute -bottom-32 -right-24 w-96 h-96 rounded-full bg-emerald-500/10 dark:bg-emerald-500/10 blur-3xl" />
+      </div>
       <Navbar />
       <main
         ref={mainRef}
         onScroll={checkScrollPosition}
-        className="flex-1 overflow-y-auto overflow-x-hidden overscroll-contain no-scrollbar pb-20"
+        className="relative z-10 flex-1 overflow-y-auto overflow-x-hidden overscroll-contain no-scrollbar pb-20"
       >
         <div key={location.pathname} className="animate-page-slide">
           <Routes location={location}>

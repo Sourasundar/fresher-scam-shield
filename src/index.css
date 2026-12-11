@@ -38,3 +38,34 @@
 .animate-page-slide {
   animation: pageFadeIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
+
+@keyframes floatIn {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-stagger-1 {
+  animation: floatIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) 0.05s both;
+}
+.animate-stagger-2 {
+  animation: floatIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) 0.14s both;
+}
+.animate-stagger-3 {
+  animation: floatIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) 0.23s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-page-slide,
+  .animate-stagger-1,
+  .animate-stagger-2,
+  .animate-stagger-3 {
+    animation: none !important;
+    transition: none !important;
+  }
+}

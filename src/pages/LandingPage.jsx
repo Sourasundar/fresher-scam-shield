@@ -122,12 +122,14 @@ export default function LandingPage() {
 
       {/* 3 Feature Cards */}
       <section className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        {features.map((item) => {
+        {features.map((item, idx) => {
           const Icon = item.icon;
+          const staggerCls =
+            idx === 0 ? 'animate-stagger-1' : idx === 1 ? 'animate-stagger-2' : 'animate-stagger-3';
           return (
             <div
               key={item.title}
-              className="rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 shadow-lg transition-all duration-300 hover:-translate-y-1.5 hover:scale-[1.01] hover:shadow-2xl hover:shadow-indigo-500/15 hover:border-indigo-500/50 p-6 space-y-3"
+              className={`${staggerCls} rounded-2xl bg-white/90 dark:bg-slate-900/85 backdrop-blur-md border border-slate-200 dark:border-slate-800 shadow-lg transition-all duration-300 hover:-translate-y-1.5 hover:scale-[1.01] hover:shadow-2xl hover:shadow-indigo-500/15 hover:border-indigo-500/50 p-6 space-y-3`}
             >
               <div className="w-11 h-11 rounded-xl bg-indigo-500/15 border border-indigo-500/30 flex items-center justify-center">
                 <Icon className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
