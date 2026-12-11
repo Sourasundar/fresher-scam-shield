@@ -1,4 +1,4 @@
-const CACHE_NAME = 'fresher-scam-shield-v2';
+const CACHE_NAME = 'fresher-scam-shield-v2.0.0';
 const APP_SHELL = [
   '/',
   '/index.html',

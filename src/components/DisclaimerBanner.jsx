@@ -44,8 +44,8 @@ export default function DisclaimerBanner({ variant = 'card', isVisible = true })
           <div className="hidden sm:flex pt-1.5 border-t border-slate-200 dark:border-slate-800/80 items-center justify-between gap-2 text-[11px] text-slate-500">
             <span>
               {language === 'bn'
-                ? 'Fresher Scam Shield — ভারতীয় কলেজ স্টুডেন্ট ও ফ্রেশারদের জন্য নির্মিত'
-                : 'Fresher Scam Shield — Built for Indian College Students & Freshers'}
+                ? 'Fresher Scam Shield v2.0 — ভারতীয় কলেজ স্টুডেন্ট ও ফ্রেশারদের জন্য নির্মিত'
+                : 'Fresher Scam Shield v2.0 — Built for Indian College Students & Freshers'}
             </span>
             <span>
               {language === 'bn'

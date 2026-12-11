@@ -16,6 +16,7 @@ import {
   Sun,
   Moon,
   FileCheck2,
+  BrainCircuit,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { usePreferences } from '../context/PreferencesContext';
@@ -38,6 +39,7 @@ export default function Navbar() {
     { to: user ? '/' : '/scanner', label: 'Home Scanner', icon: Search },
     { to: '/directory', label: 'Scam Board', icon: Database },
     { to: '/report', label: 'Report Scam', icon: Flag },
+    { to: '/quiz', label: 'Scam Quiz', icon: BrainCircuit },
     ...(user ? [{ to: '/my-reports', label: 'My Reports', icon: FileCheck2 }] : []),
     ...(isAdmin ? [{ to: '/admin', label: 'Admin', icon: Lock }] : []),
   ];

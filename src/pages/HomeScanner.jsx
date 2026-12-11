@@ -676,10 +676,10 @@ export default function HomeScanner() {
           <div>
             <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
               <Building2 className="w-5 h-5 text-indigo-500 dark:text-indigo-400 shrink-0" />
-              <span>Company &amp; Domain Quick-Check</span>
+              <span>Company, UPI &amp; Phone Check</span>
             </h2>
             <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-              Verify company name, HR email, or website URL instantly.
+              Verify company name, HR email, UPI ID, phone number, or website URL instantly.
             </p>
           </div>
 
@@ -688,7 +688,7 @@ export default function HomeScanner() {
               type="text"
               value={companyQuery}
               onChange={(e) => setCompanyQuery(e.target.value)}
-              placeholder="e.g., ApexByte Solutions, hr@gmail.com"
+              placeholder="e.g., ApexByte, +919876543210, hr@gmail.com"
               className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950/70 focus:bg-white dark:focus:bg-slate-950 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/30 px-3.5 py-2.5 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 outline-none"
             />
             <button
